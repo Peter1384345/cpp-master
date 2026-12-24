@@ -157,10 +157,10 @@
     });
   }
 
-  function loadSeq(list) {
-    return list.reduce(function (p, src) {
-      return p.then(function () { return loadScript(src); });
-    }, Promise.resolve());
+  /* 数据文件彼此独立（各自挂到 window.* 命名空间），可并行下载；
+     async=false 保证动态脚本按插入顺序执行，组内语义不变。 */
+  function loadAll(list) {
+    return Promise.all(list.map(loadScript));
   }
 
   var GROUPS = {
@@ -205,7 +205,7 @@
 
   function ensure(group) {
     if (!STORE.pending[group]) {
-      STORE.pending[group] = loadSeq(GROUPS[group]).then(function () {
+      STORE.pending[group] = loadAll(GROUPS[group]).then(function () {
         refreshCounts();
         renderNav(state.view);
       });
