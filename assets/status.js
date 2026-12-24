@@ -321,7 +321,7 @@
     /* Hero 系统状态卡 */
     setDot(pillDot, judgeDot(j));
     setAll('[data-sys="build-short"]', b.state === 'ok' ? 'main@' + b.short : (b.state === 'error' ? 'main' : '…'));
-    setAll('[data-sys="build-msg"]', b.state === 'ok' ? b.msg : (b.state === 'error' ? '版本信息暂不可用' : '正在读取最新提交'));
+    setAll('[data-sys="build-msg"]', b.state === 'ok' ? b.msg : (b.state === 'error' ? '按 Pages 构建' : '正在读取最新提交'));
     setAll('[data-sys="build-date"]', b.state === 'ok' ? fmtDate(b.ts) : (state.pageTime ? fmtDate(state.pageTime) : '—'));
     setAll('[data-sys="judge"]', judgeText(j));
     var bar = $('[data-sys="judge-bar"]');
@@ -342,7 +342,7 @@
     setAll('[data-live="local-short"]', lp ? (lp.attempted ? lp.solved + '/' + lp.attempted : '—') : '—');
     var meta = 'main';
     if (b.state === 'ok') meta = 'main@' + b.short + ' · 提交 ' + fmtDate(b.ts);
-    else if (b.state === 'error') meta = 'main · 提交信息不可用';
+    else if (b.state === 'error') meta = 'main · 按 Pages 构建';
     meta += ' · 本页 ' + fmtDate(state.pageTime);
     setAll('[data-live="footer-meta"]', meta);
   }
