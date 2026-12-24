@@ -143,16 +143,40 @@ round2 已有题库 75 题、双通道判题、知识卡 90 张、知识星图�
 
 ---
 
+## D11 · 「36 个专题」是手写数字，数据里实为 28
+
+**证据**：`roadmap/data/stages.js` 只有 4 个阶段——S0 6 个专题、S1 8 个、S2 8 个、S3 6 个，
+合计 **28**；而旧版站点矩阵与总览卡片两处写着「36 个专题」。数字与数据源不一致，属于文档漂移。
+
+**处置**：路线图页改成运行时实算（`stages` 的 `topics` 求和），台账同步改为 28；
+`tools/verify-integration.js` 增加 `topics === 28` 断言，以后再漂移会被 CI/本地校验拦下。
+
+---
+
+## D12 · 第一轮 13 页与 cpp-daily 19 期此前只有跳转，没有可读正文
+
+**证据**：旧版 `assets/hub.js` 中 `csp-s-preparation/docs` 只是台账里的一条外链；
+每日讲义表格的「讲义 / 源码」都指向 `github.com` 的 blob 地址。站内读不到正文。
+
+**处置**：只读提取为站内数据——`data/first-round/pages.js`（13 页）、
+`data/first-round/quiz.js`（30 题）、`data/daily/lessons.js`（19 期正文 + 配套 `.cpp`）。
+源仓库一行未改；页内 `*.html` 链接改写为站内 `#/first/<id>`，`papers/` 链接改写为源站绝对地址。
+
+---
+
 ## 附：整合结果明确不含的目录
 
 | 目录 | 体积 | 原因 |
 |---|---:|---|
 | `round2/docs/legacy/` | 692 KB | 三份只读存档，D3 |
-| `csp-s-preparation/docs/papers/` | 18 MB | CCF 版权素材，D2 |
-| `noi-2027-plan/files/` | 774 MB（1133 件） | 资料实体库，只增不改 |
+| `csp-s-preparation/docs/papers/` | 17.7 MB（10 文件） | CCF 版权素材，D2；站内只给 `#/papers` 索引 |
+| `noi-2027-plan/files/` | 770 MB（1133 件） | 资料实体库，只增不改；站内只给 `#/files` 清单 |
 | `noi-2027-plan/vendor/` | 1.2 MB | 仅该站预览/搜索需要，D10 |
 | 5 个归档仓库整站 | 约 28 MB | 已合并，只保留溯源外链 |
 | 各仓库 `.git/` | — | 历史留在源仓库，本仓库为新的初始提交 |
 
-**回收量**：相比"把 10 个仓库原样堆在一起"（约 1.5 GB），整合结果为约 29 MB，
+**新增原生化正文**：`data/codequest/days.js`（74 KB）、`data/first-round/*`（68 KB）、
+`data/daily/lessons.js`（775 KB）、`data/noi/files-manifest.js`（191 KB 清单，非文件本体）。
+
+**回收量**：相比"把 10 个仓库原样堆在一起"（约 1.5 GB），整合结果为约 30 MB，
 其中 27 MB 是 CodeQuest 课程站的唯一副本（含字体与图表库）。

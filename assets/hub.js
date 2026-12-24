@@ -21,29 +21,30 @@
       href: 'round2/index.html', live: 'https://peter1384345.github.io/csp-s-2026-round2-v5/'
     },
     {
-      name: '路线图主站', repo: 'cpp-oi-roadmap', kind: '内嵌（本仓库 roadmap/）',
-      role: '四阶段路线 S0–S3、36 个专题、资源清单、年度赛历、FAQ',
-      href: 'roadmap/index.html', live: 'https://peter1384345.github.io/cpp-oi-roadmap/'
+      name: '路线图主站', repo: 'cpp-oi-roadmap', kind: '内嵌 + 4 阶段 28 专题已原生化',
+      role: '四阶段路线 S0–S3、28 个专题、资源清单、年度赛历、FAQ',
+      href: '#/roadmap', live: 'https://peter1384345.github.io/cpp-oi-roadmap/'
     },
     {
       name: 'CodeQuest 课程站', repo: 'codequest-cpp（已归档，副本在 roadmap/codequest）',
-      kind: '内嵌（唯一副本）', role: '28 天学习路径、练习中心、学习仪表盘、可视化路线图',
-      href: 'roadmap/codequest/cpp-olympiad-site/index.html', live: 'https://peter1384345.github.io/codequest-cpp/'
+      kind: '内嵌（唯一副本）+ 28 天正文已原生化',
+      role: '28 天学习路径、每天正文 + 2 道随堂题 + 实战任务、练习中心、仪表盘',
+      href: '#/codequest', live: 'https://peter1384345.github.io/codequest-cpp/'
     },
     {
-      name: '第一轮备考站', repo: 'csp-s-preparation', kind: '外链（不复制）',
-      role: '13 个页面：计划、方法、路线、频次、三大题型、30 道真题单选',
-      href: 'https://peter1384345.github.io/csp-s-preparation/docs/'
+      name: '第一轮备考站', repo: 'csp-s-preparation', kind: '正文已原生化（13 页 + 30 题）',
+      role: '13 个页面全文：计划、方法、路线、频次、三大题型、30 道真题单选',
+      href: '#/first', live: 'https://peter1384345.github.io/csp-s-preparation/docs/'
     },
     {
-      name: 'NOI 2027 一年计划工作台', repo: 'noi-2027-plan', kind: '外链 + 数据层已整合',
-      role: '56 周计划、68 篇知识库、真题判分、1133 件资料库在线预览',
+      name: 'NOI 2027 一年计划工作台', repo: 'noi-2027-plan', kind: '数据层与资料清单已整合（工作台外链）',
+      role: '56 周计划、73 篇知识库、1133 件资料库在线预览',
       href: 'https://peter1384345.github.io/noi-2027-plan/'
     },
     {
-      name: '每日算法讲义', repo: 'cpp-daily', kind: '只按链接引用',
+      name: '每日算法讲义', repo: 'cpp-daily', kind: '正文已原生化（19 期 + 配套 .cpp）',
       role: '19 期「讲义 + 可编译实现」成对内容源，WorkBuddy 日更',
-      href: 'https://github.com/Peter1384345/cpp-daily'
+      href: '#/daily', live: 'https://github.com/Peter1384345/cpp-daily'
     },
     {
       name: '第一轮第一代单页', repo: 'csp-s-first-round', kind: '外链只读（归档）',
@@ -66,14 +67,14 @@
       href: 'https://peter1384345.github.io/csp-s-second-round/'
     },
     {
-      name: '第一轮真题 PDF', repo: 'csp-s-preparation · docs/papers', kind: '只按链接引用（CCF 版权）',
+      name: '第一轮真题 PDF', repo: 'csp-s-preparation · docs/papers', kind: '索引已整合（文件外链，CCF 版权）',
       role: '10 个文件：2021–2025 试题/答案 + 备考指南 + 社区整理版',
-      href: 'https://github.com/Peter1384345/csp-s-preparation/tree/main/docs/papers'
+      href: '#/papers', live: 'https://github.com/Peter1384345/csp-s-preparation/tree/main/docs/papers'
     },
     {
-      name: '资料实体库 files/', repo: 'noi-2027-plan · files/', kind: '只按链接引用（只增不改）',
-      role: '1133 个文件 / 807 MB，文科理科资料与真题扫描件',
-      href: 'https://peter1384345.github.io/noi-2027-plan/archive.html'
+      name: '资料实体库 files/', repo: 'noi-2027-plan · files/', kind: '清单索引已整合（实体外链，只增不改）',
+      role: '1133 个文件 / 770 MB，文科理科资料与真题扫描件',
+      href: '#/files', live: 'https://peter1384345.github.io/noi-2027-plan/archive.html'
     }
   ];
 
@@ -127,6 +128,16 @@
       id: 'D10', title: '字体与 vendor 库的多份副本',
       evidence: 'codequest 站点自带两套 _shared/fonts；noi 另带 MiniSearch / docx-preview / SheetJS / Prism 本地化副本。',
       action: '整合站自身使用系统字体栈、不引入 CDN；vendor 化库只留在需要它的 noi 工作台，不复制进本仓库。'
+    },
+    {
+      id: 'D11', title: '「36 个专题」是两个页面的手写数字，数据实为 28',
+      evidence: 'roadmap/data/stages.js 只有 4 个阶段：S0 6 专题、S1 8 专题、S2 8 专题、S3 6 专题，合计 28；旧版站点矩阵与总览卡片却写着「36 个专题」。',
+      action: '路线图页改为运行时实算（stages 的 topics 求和），台账里的数字同步改成 28；以后加专题不需要再改文案。'
+    },
+    {
+      id: 'D12', title: '第一轮 13 页与 cpp-daily 19 期此前只有跳转，没有可读正文',
+      evidence: '旧版 hub.js 里 csp-s-preparation/docs 只作为一条外链；每日讲义表格的「讲义/源码」都指向 github.com 的 blob 地址。',
+      action: '只读提取为站内数据：data/first-round/pages.js（13 页）、data/first-round/quiz.js（30 题）、data/daily/lessons.js（19 期正文 + .cpp）。源仓库不改。'
     }
   ];
 
@@ -178,7 +189,18 @@
       'data/kb/ds.js', 'data/kb/graph.js', 'data/kb/str.js',
       'data/kb/misc.js', 'data/kb/essays.js', 'data/kb/prelim.js',
       'data/kb/paper2025.js', 'data/kb/papers.js'
-    ]
+    ],
+    roadmap: [
+      'roadmap/data/stages.js', 'roadmap/data/calendar.js',
+      'roadmap/data/resources.js', 'roadmap/data/faq.js'
+    ],
+    codequest: ['data/codequest/days.js'],
+    first: [
+      'data/first-round/pages.js', 'data/first-round/quiz.js',
+      'data/first-round/papers.js'
+    ],
+    lessons: ['data/daily/index.js', 'data/daily/lessons.js'],
+    files: ['data/noi/files-manifest.js']
   };
 
   function ensure(group) {
@@ -213,6 +235,20 @@
   function templates() { return window.TEMPLATES || []; }
   function lessons() { return window.DAILY || []; }
   function kb() { return window.KB || {}; }
+  function stages() { return window.STAGES || []; }
+  function calendar() { return window.CALENDAR || []; }
+  function resources() { return window.RESOURCES || []; }
+  function faq() { return window.FAQ || []; }
+  function cq() { return window.CODEQUEST || { days: [], meta: {} }; }
+  function fr() { return window.FIRST_ROUND || { pages: [], meta: {} }; }
+  function frQuiz() { return window.FIRST_QUIZ || { questions: [], meta: {} }; }
+  function papers() { return window.PAPER_INDEX || { files: [], meta: {} }; }
+  function dailyLessons() { return window.DAILY_LESSONS || { lessons: [], meta: {} }; }
+  function fileManifest() { return window.FILE_MANIFEST || { files: [], count: 0, bytes: 0, byKind: {} }; }
+
+  function roadmapTopics() {
+    return stages().reduce(function (a, s) { return a + (s.topics || []).length; }, 0);
+  }
 
   function sylName(id) {
     var s = syllabus().filter(function (x) { return x.id === id; })[0];
@@ -246,7 +282,14 @@
       phases: phases().length,
       lessons: lessons().length,
       kb: Object.keys(kb()).reduce(function (s, c) { return s + kb()[c].length; }, 0),
-      kbReadable: kbFlat().filter(function (a) { return a.blocks.length > 0; }).length
+      kbReadable: kbFlat().filter(function (a) { return a.blocks.length > 0; }).length,
+      topics: roadmapTopics(),
+      courseDays: cq().days.length,
+      frPages: fr().pages.length,
+      frQuiz: frQuiz().questions.length,
+      papers: papers().files.length,
+      files: fileManifest().count || 0,
+      lessonBodies: dailyLessons().lessons.length
     };
   }
 
@@ -273,11 +316,19 @@
     { v: 'overview', ic: '◈', t: '整合总览' },
     { v: 'sites', ic: '◇', t: '站点矩阵' },
     { v: 'dedup', ic: '⊘', t: '去重清单' },
+    { grp: '路线与课程' },
+    { v: 'roadmap', ic: '⇢', t: 'OI 路线图', n: 'topics' },
+    { v: 'codequest', ic: '▷', t: 'CodeQuest 28 天', n: 'courseDays' },
     { grp: '知识底座' },
     { v: 'syllabus', ic: '◎', t: '考点图谱', n: 'points' },
+    { v: 'cards', ic: '❐', t: '知识卡', n: 'cards' },
     { v: 'templates', ic: '⌗', t: '模板库', n: 'templates' },
     { v: 'kb', ic: '❑', t: '知识库', n: 'kb' },
     { v: 'plan', ic: '▤', t: '56 周计划', n: 'weeks' },
+    { grp: '第一轮' },
+    { v: 'first', ic: '◇', t: '第一轮复习', n: 'frPages' },
+    { v: 'papers', ic: '⌸', t: '真题索引', n: 'papers' },
+    { v: 'files', ic: '⌹', t: '资料库索引', n: 'files' },
     { grp: '练与讲' },
     { v: 'problems', ic: '⌘', t: '题库', n: 'problems' },
     { v: 'daily', ic: '✎', t: '每日讲义', n: 'lessons' }
@@ -310,11 +361,13 @@
     h += '<section class="hero">' +
       '<div class="tagline">C++MASTER · 10 REPOS → 1 STATIC DIST</div>' +
       '<h1>一个入口，串起 <span>内容生产 → 知识库 → 题库 → 站点 → 评测 → 发布 → 归档</span></h1>' +
-      '<p>本仓库把 10 个仓库里各自唯一的那一份内容收在一处：第二轮 ' + P.length +
-      ' 道题（每题 5 个测试点）、' + S.length + ' 条可命题考点与 ' + Object.keys(cards()).length +
+      '<p>本仓库把 10 个仓库里各自唯一的那一份内容收在一处，可读的正文全部就地渲染：第二轮 ' + P.length +
+      ' 道题（每题 5 个测试点、题面+样例+参考实现）、' + S.length + ' 条可命题考点与 ' + Object.keys(cards()).length +
       ' 张知识卡、NOI 大纲 ' + outline().length + ' 条、' + templates().length + ' 个模板、' +
-      weeks().length + ' 周计划、' + COUNTS.kb + ' 篇知识库、' + lessons().length +
-      ' 期每日讲义。题库与判题仍是 round2 的同一份实现；第一轮站、真题 PDF、资料实体库与归档站只按链接引用，不复制。</p>' +
+      weeks().length + ' 周计划、' + COUNTS.kb + ' 篇知识库、' + lessons().length + ' 期讲义、' +
+      roadmapTopics() + ' 个路线图专题、' + cq().days.length + ' 天 CodeQuest、' + fr().pages.length +
+      ' 页第一轮正文（含 ' + frQuiz().questions.length + ' 道真题单选）。只有二进制与版权素材（' +
+      papers().files.length + ' 份真题 PDF、' + nf(fileManifest().count) + ' 件资料实体）做成可检索索引并注明原因。</p>' +
       '<div class="stats">' +
       vstat(P.length, '题库（题）', 'cyan') +
       vstat(tpCount(), '测试点', 'cyan') +
@@ -325,6 +378,11 @@
       vstat(weeks().length, '周计划', 'amber') +
       vstat(COUNTS.kb, '知识库文章', 'amber') +
       vstat(lessons().length, '每日讲义', 'pink') +
+      vstat(roadmapTopics(), '路线图专题', 'cyan') +
+      vstat(cq().days.length, '课程天数', 'violet') +
+      vstat(fr().pages.length, '第一轮页面', 'green') +
+      vstat(papers().files.length, '真题条目', 'amber') +
+      vstat(fileManifest().count, '资料索引（件）', 'pink') +
       '</div></section>';
 
     /* 链路 */
@@ -332,10 +390,10 @@
       { no: 'L1 内容生产', t: '讲义 + 可编译实现成对生产', p: '每期一篇七段式讲义配一份多实现 .cpp，唯一「讲义与代码强绑定」的形态。', src: 'cpp-daily · 19 期', href: '#/daily' },
       { no: 'L2 知识沉淀', t: '大纲字典 + 考点字典 + 知识卡', p: '198 条大纲、90 条可命题考点、90 张卡片、114 条前置边，两套 ID 用映射表打通。', src: 'data/noi + round2/js/data', href: '#/syllabus' },
       { no: 'L3 题库成型', t: '75 题 × 5 测试点，字段受契约约束', p: '题目 schema、测试点、参考实现、可视化脚本全部写在数据文件里。', src: 'round2/js/data/problems-*', href: '#/problems' },
-      { no: 'L4 站点呈现', t: '零构建 SPA + 多页静态站', p: '第二轮是 hash 路由 SPA；路线图是单页锚点站；第一轮是 13 页多页站。', src: 'round2 / roadmap', href: '#/sites' },
+      { no: 'L4 站点呈现', t: '零构建 SPA + 视图即正文', p: '第二轮是 hash 路由 SPA；路线图 / CodeQuest / 第一轮 / 讲义 / 题库 / 知识卡在本站 hash 路由里就地读。', src: 'round2 + assets/hub.js', href: '#/sites' },
       { no: 'L5 在线评测', t: 'Wandbox 主 + Compiler Explorer 备', p: '浏览器直连公共 API，按测试点给分；Worker 隔离运行，超时 terminate。', src: 'round2/js/core/judge.js', href: 'round2/index.html#/problems' },
-      { no: 'L6 发布验证', t: 'GitHub Pages 直出 + 5 个校验脚本', p: 'verify / verify-cpp / verify-render / verify-starmap / verify-shared 在提交前跑通。', src: 'round2/tools', href: 'round2/tools/verify.js' },
-      { no: 'L7 归档治理', t: '5 个冻结仓库 + 只增不改资料库', p: '归档站、docs/legacy/、papers/ 与 files/ 不进重构；本仓库只链接。', src: 'sites 台账', href: '#/sites' }
+      { no: 'L6 发布验证', t: 'GitHub Pages 直出 + 6 个校验脚本', p: 'verify / verify-cpp / verify-render / verify-starmap / verify-shared / verify-integration 在提交前跑通。', src: 'round2/tools + tools', href: 'round2/tools/verify.js' },
+      { no: 'L7 归档治理', t: '5 个冻结仓库 + 只增不改资料库', p: '归档站、docs/legacy/ 不进重构；papers/ 与 files/ 只做可检索索引，不镜像二进制。', src: 'sites 台账', href: '#/sites' }
     ];
     h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>全链路七层 · 每层的唯一事实源' +
       '<span class="more muted">点击进入对应板块</span></div><div class="chain">';
@@ -347,13 +405,15 @@
     h += '</div></div>';
 
     /* 入口 */
-    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>四个成品入口' +
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>六个成品入口' +
       '<span class="more"><a href="#/sites">全部 12 项台账 →</a></span></div><div class="grid c2">';
     [
       { t: '第二轮备考控制台', d: '刷题 → 评测 → 知识点卡片 → 算法逐步可视化对比，一条闭环。', m: 'round2/ · 75 题 · 双通道判题', href: 'round2/index.html' },
-      { t: 'OI 路线图', d: 'S0 语言基础 → S1 CSP-J → S2 CSP-S → S3 NOIP，四阶段专题与资源。', m: 'roadmap/ · 4 阶段 36 专题', href: 'roadmap/index.html' },
-      { t: 'CodeQuest 课程', d: '28 天学习路径、练习中心、学习仪表盘与可视化路线图。', m: 'roadmap/codequest/ · 唯一副本', href: 'roadmap/codequest/cpp-olympiad-site/index.html' },
-      { t: '知识底座（本站）', d: '考点图谱、模板库、知识库、周计划、讲义索引，全部就地可读。', m: '本站 · 数据层整合', href: '#/syllabus' }
+      { t: 'OI 路线图', d: 'S0 语言基础 → S1 CSP-J → S2 CSP-S → S3 NOIP，四阶段 ' + roadmapTopics() + ' 个专题就地展开。', m: 'stages.js · 4 阶段', href: '#/roadmap' },
+      { t: 'CodeQuest 28 天', d: '每天正文 + 要点 + 2 道随堂题（答案解析）+ 实战任务，视频走外链。', m: 'course-data-ext.js · 28 天', href: '#/codequest' },
+      { t: '第一轮复习（13 页）', d: '路线、频次、重点清单、阅读程序、完善程序、冲刺计划、考场守则 + 30 道真题单选。', m: 'csp-s-preparation/docs', href: '#/first' },
+      { t: '题库与知识卡', d: '75 题题面/样例/测试点/参考实现，90 张知识卡按考点 id 双向跳转。', m: 'round2/js/data', href: '#/problems' },
+      { t: '真题与资料索引', d: '10 份真题 PDF、1133 件资料实体：可检索，文件不复制（版权与体积原因已注明）。', m: 'papers · files 清单', href: '#/papers' }
     ].forEach(function (c) {
       h += '<a class="card" href="' + c.href + '" style="color:inherit"><h3>' + esc(c.t) +
         '</h3><p>' + esc(c.d) + '</p><div class="meta">' + esc(c.m) + ' →</div></a>';
@@ -361,19 +421,23 @@
     h += '</div></div>';
 
     /* 本次整合做了什么 */
-    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>本次整合的四个动作</div>' +
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>本次整合的五个动作</div>' +
       '<div class="grid c2">' +
       '<div class="card"><h3>① 只留一份</h3><p>题库、判题内核、知识卡、模板、大纲、周计划、知识库各保留唯一一份；' +
       'CodeQuest 课程站两处逐字节相同的副本只留 roadmap 内那份（134 个文件，聚合 md5 一致）。</p>' +
-      '<div class="meta">详见 <a href="#/dedup">去重清单 D1–D10</a></div></div>' +
-      '<div class="card"><h3>② 数据打通</h3><p>考点与大纲用映射表并列呈现（' + mapped + '/' + S.length +
+      '<div class="meta">详见 <a href="#/dedup">去重清单 D1–D12</a></div></div>' +
+      '<div class="card"><h3>② 正文进站</h3><p>第一轮 13 页、CodeQuest 28 天、cpp-daily 19 期、路线图 ' + roadmapTopics() +
+      ' 个专题、90 张知识卡、75 道题的题面与参考实现，全部就地渲染，不再靠跳转充数。</p>' +
+      '<div class="meta">第一轮 / CodeQuest / 讲义 / 路线图 / 题库 / 知识卡</div></div>' +
+      '<div class="card"><h3>③ 数据打通</h3><p>考点与大纲用映射表并列呈现（' + mapped + '/' + S.length +
       ' 条有对应），考点页直接显示引用题目数、知识卡与讲义深链，不再各站各说一套。</p>' +
-      '<div class="meta">考点图谱 / 模板库 / 知识库</div></div>' +
-      '<div class="card"><h3>③ 只链接不复制</h3><p>第一轮 13 页站、10 份真题 PDF、1133 件资料库、5 个归档仓库全部外链；' +
-      '本仓库不含 PDF、不含 files/、不含 docs/legacy/ 存档。</p>' +
-      '<div class="meta">站点矩阵标注「内嵌 / 外链 / 只引用」</div></div>' +
-      '<div class="card"><h3>④ 数字实算</h3><p>页面所有计数在运行时从数据文件读出，不写死。' +
-      '这次就是靠实算发现了「模板注释 48 / README 56 / 实际 ' + templates().length + '」的口径漂移。</p>' +
+      '<div class="meta">考点图谱 / 知识卡 / 讲义互链</div></div>' +
+      '<div class="card"><h3>④ 二进制只索引</h3><p>' + papers().files.length + ' 份真题 PDF（CCF 版权）与 ' +
+      nf(fileManifest().count) + ' 件资料实体（' + (fileManifest().bytes / 1048576).toFixed(0) +
+      ' MB）只做可检索索引：登记元数据 + 链接源站，不复制本体，不编造替代正文。</p>' +
+      '<div class="meta">真题索引 / 资料库索引</div></div>' +
+      '<div class="card"><h3>⑤ 数字实算</h3><p>页面所有计数在运行时从数据文件读出，不写死。' +
+      '靠实算修掉了「36 个专题（实为 ' + roadmapTopics() + '）」与「模板 48/56/' + templates().length + '」两处口径漂移。</p>' +
       '<div class="meta">数据体检表见下</div></div>' +
       '</div></div>';
 
@@ -389,7 +453,12 @@
       drow('代码模板', templates().length + ' 个', 'data/noi/templates.js', '页面实算数组长度') +
       drow('周计划', weeks().length + ' 周 / ' + phases().length + ' 阶段', 'data/noi/weeks.js', '页面实算') +
       drow('知识库', COUNTS.kb + ' 篇 / ' + nf(totalChars()) + ' 字符', 'data/kb/*.js', '页面实算') +
-      drow('每日讲义', lessons().length + ' 期', 'data/daily/index.js', 'round2/tools/verify.js 校验考点 id') +
+      drow('每日讲义', lessons().length + ' 期（正文已进站）', 'data/daily/index.js + lessons.js', 'tools/verify-integration.js 对账') +
+      drow('路线图专题', roadmapTopics() + ' 个 / ' + stages().length + ' 阶段', 'roadmap/data/stages.js', '页面实算（旧文案写 36，已纠正）') +
+      drow('CodeQuest', cq().days.length + ' 天 / ' + cq().days.reduce(function (a, d) { return a + d.quizzes.length; }, 0) + ' 道随堂题', 'data/codequest/days.js', 'tools/verify-integration.js 对账') +
+      drow('第一轮', fr().pages.length + ' 页 / ' + frQuiz().questions.length + ' 道真题', 'data/first-round/*.js', 'tools/verify-integration.js 对账') +
+      drow('真题索引', papers().files.length + ' 个文件 / ' + (papers().meta.bytes / 1048576).toFixed(1) + ' MB', 'data/first-round/papers.js', 'sha256 前 16 位可核对') +
+      drow('资料库索引', nf(fileManifest().count) + ' 件 / ' + (fileManifest().bytes / 1048576).toFixed(0) + ' MB', 'data/noi/files-manifest.js', '清单原样复制，不含文件本体') +
       '</tbody></table></div></div>';
 
     return h;
@@ -407,16 +476,19 @@
   /* ---------------------------- 5.2 站点矩阵 ---------------------------- */
   function viewSites() {
     var h = pageHead('SITES', '站点矩阵：12 项资产的真实处理方式',
-      '每一项都标注了它是「内嵌在本仓库」「外链到线上」还是「只按链接引用」。归档仓库、paper 与资料实体库不复制——这是仓库治理边界，不是遗漏。');
+      '每一项都标注了它是「内嵌在本仓库」「正文已原生化」「清单索引已整合」还是「外链只读」。可读的正文都进了站；二进制与版权素材（PDF、资料实体库）只做索引并外链——这是仓库治理边界，不是遗漏。');
 
     h += '<div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
       '<th>资产</th><th>来源仓库</th><th>处理方式</th><th>角色</th><th>地址</th></tr></thead><tbody>';
     SITES.forEach(function (s) {
+      var cls = /(内嵌|原生化|已整合)/.test(s.kind) ? 'ok' : (s.kind.indexOf('外链') === 0 ? 'd2' : 'no');
       h += '<tr><td class="t">' + esc(s.name) + '</td>' +
         '<td class="id">' + esc(s.repo) + '</td>' +
-        '<td><span class="badge ' + (s.kind.indexOf('内嵌') === 0 ? 'ok' : (s.kind.indexOf('外链') === 0 ? 'd2' : 'no')) + '">' + esc(s.kind) + '</span></td>' +
+        '<td><span class="badge ' + cls + '">' + esc(s.kind) + '</span></td>' +
         '<td class="dim">' + esc(s.role) + '</td>' +
-        '<td><a href="' + esc(s.href) + '"' + (s.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : ' target="_blank" rel="noopener"') + '>打开 ↗</a>' +
+        '<td>' + (s.href.charAt(0) === '#'
+          ? '<a href="' + esc(s.href) + '">站内打开</a>'
+          : '<a href="' + esc(s.href) + '" target="_blank" rel="noopener">打开 ↗</a>') +
         (s.live ? '<br><span class="muted" style="font-size:10.5px">' + esc(s.live) + '</span>' : '') +
         '</td></tr>';
     });
@@ -425,8 +497,8 @@
     h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>为什么这样切边界</div>' +
       '<div class="grid c3">' +
       '<div class="card"><h3>归档站不改功能</h3><p>5 个归档仓库（codequest-cpp、csp-s-first-round、pro、review、second-round）保留页面供溯源，功能一律回到 round2 / preparation / roadmap 主线。</p></div>' +
-      '<div class="card"><h3>papers/ 不复制</h3><p>真题 PDF 版权归 CCF，属第三方素材；本仓库只给出 GitHub 目录外链，不做二次分发。</p></div>' +
-      '<div class="card"><h3>files/ 只增不改</h3><p>774 MB 资料实体库仍在 noi-2027-plan 内，通过 archive.html 的在线预览访问；整合站不镜像、不索引文件内容。</p></div>' +
+      '<div class="card"><h3>papers/ 只索引</h3><p>真题 PDF 版权归 CCF，属第三方素材；本仓库只登记 10 个文件的年份/类型/字节数/sha256，链接到源站，不做二次分发。</p></div>' +
+      '<div class="card"><h3>files/ 只索引</h3><p>770 MB 资料实体库仍在 noi-2027-plan 内，本仓库只复制 1133 行清单（可检索），通过 archive.html 的在线预览读正文。</p></div>' +
       '</div></div>';
     return h;
   }
@@ -468,13 +540,14 @@
     var list = P.filter(function (p) {
       if (state.tier && p.tier !== state.tier) return false;
       if (!q) return true;
-      var hay = (p.id + ' ' + p.title + ' ' + p.tier + ' ' +
+      var hay = (p.id + ' ' + p.title + ' ' + p.tier + ' ' + (p.statement || '') + ' ' +
         (p.knowledge || []).map(sylName).join(' ')).toLowerCase();
       return hay.indexOf(q) >= 0;
     });
 
     var h = pageHead('PROBLEMS · ' + P.length, '题库：' + P.length + ' 题 × 每题 5 个测试点',
-      '题目本体、测试点与参考实现都在 <a href="round2/js/data/problems-A.js" target="_blank" rel="noopener">round2/js/data/problems-A..J.js</a> 里，本页只做索引；点「打开」跳到第二轮控制台的真实做题界面（带评测与可视化）。');
+      '题面、输入输出格式、样例、测试点、参考实现与算法说明都已就地渲染（数据仍是 <a href="round2/js/data/problems-A.js" target="_blank" rel="noopener">round2/js/data/problems-A..J.js</a> 那一份）。' +
+      '点题目进站内题解页；需要真正提交运行时再用「评测」跳到第二轮控制台。');
 
     h += '<div class="toolbar"><div class="chips">' +
       chip('全部', !state.tier, 'data-tier=""') +
@@ -482,21 +555,74 @@
       '</div><span class="count">' + list.length + ' / ' + P.length + ' 题 · 共 ' + tpCount() + ' 个测试点</span></div>';
 
     h += '<div class="panel" style="padding:6px 8px"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
-      '<th>编号</th><th>题目</th><th>难度</th><th>考点</th><th>测试点</th><th></th></tr></thead><tbody>';
+      '<th>编号</th><th>题目</th><th>难度</th><th>考点</th><th>测试点</th><th>操作</th></tr></thead><tbody>';
     list.forEach(function (p) {
       var ks = (p.knowledge || []);
       h += '<tr><td class="id">' + esc(p.id.toUpperCase()) + '</td>' +
-        '<td class="t">' + esc(p.title) + '</td>' +
+        '<td class="t"><a href="#/problem/' + esc(p.id) + '">' + esc(p.title) + '</a></td>' +
         '<td><span class="badge ' + dcls(p.diff) + '">' + esc(p.tier) + '</span></td>' +
         '<td>' + ks.slice(0, 3).map(function (k) {
-          return '<a class="tag" href="#/syllabus" title="' + esc(sylName(k)) + '">' + esc(sylName(k)) + '</a>';
+          return '<a class="tag" href="#/cards/' + esc(k) + '" title="' + esc(sylName(k)) + '">' + esc(sylName(k)) + '</a>';
         }).join('') + (ks.length > 3 ? '<span class="muted">+' + (ks.length - 3) + '</span>' : '') + '</td>' +
         '<td class="id">' + (p.tests || []).length + '</td>' +
-        '<td><a href="round2/index.html#/problem/' + esc(p.id) + '" target="_blank" rel="noopener">打开 ↗</a></td></tr>';
+        '<td><a href="#/problem/' + esc(p.id) + '">题解</a> · ' +
+        '<a href="round2/index.html#/problem/' + esc(p.id) + '" target="_blank" rel="noopener">评测 ↗</a></td></tr>';
     });
     h += '</tbody></table></div></div>';
     return h;
   }
+
+  function viewProblem(id) {
+    var P = problems();
+    var p = P.filter(function (x) { return x.id === id; })[0];
+    if (!p) return '<div class="err">找不到题目：' + esc(id) + '</div>';
+
+    var idx = P.indexOf(p);
+    var prev = P[idx - 1], next = P[idx + 1];
+    var h = '<div class="toolbar"><a class="btn" href="#/problems">← 题库</a>' +
+      (prev ? '<a class="btn" href="#/problem/' + esc(prev.id) + '">← ' + esc(prev.id.toUpperCase()) + '</a>' : '') +
+      (next ? '<a class="btn" href="#/problem/' + esc(next.id) + '">' + esc(next.id.toUpperCase()) + ' →</a>' : '') +
+      '<a class="btn primary" href="round2/index.html#/problem/' + esc(p.id) + '" target="_blank" rel="noopener">去评测 ↗</a>' +
+      '<span class="count">' + esc(p.id.toUpperCase()) + ' · ' + p.diff + '/10 · ' + esc(p.tier) +
+      ' · ' + esc((p.limits || {}).time || '') + ' / ' + esc((p.limits || {}).memory || '') + '</span></div>';
+
+    h += '<div class="panel"><div class="reader">' +
+      '<h1>' + esc(p.id.toUpperCase()) + ' · ' + esc(p.title) + '</h1>' +
+      '<div class="rmeta">' + (p.knowledge || []).map(function (k) {
+        return '<a class="tag" href="#/cards/' + esc(k) + '">' + esc(sylName(k)) + '</a>';
+      }).join(' ') + '</div>' +
+      '<h4>题目描述</h4><div class="stmt">' + esc(p.statement || '') + '</div>' +
+      '<h4>输入格式</h4><div class="stmt">' + esc(p.inputFormat || '') + '</div>' +
+      '<h4>输出格式</h4><div class="stmt">' + esc(p.outputFormat || '') + '</div>' +
+      '<h4>样例</h4>';
+
+    (p.samples || []).forEach(function (s, i) {
+      h += '<div class="sample"><div><b>输入 ' + (i + 1) + '</b><pre>' + esc(s.input || '') + '</pre></div>' +
+        '<div><b>输出 ' + (i + 1) + '</b><pre>' + esc(s.output || '') + '</pre></div></div>' +
+        (s.explain ? '<p class="note"><b>说明</b> · ' + esc(s.explain) + '</p>' : '');
+    });
+
+    h += '<h4>测试点（' + (p.tests || []).length + ' 个）</h4><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>#</th><th>输入</th><th>期望输出</th><th>分值</th></tr></thead><tbody>';
+    (p.tests || []).forEach(function (t, i) {
+      h += '<tr><td class="id">' + (i + 1) + '</td><td><code>' + esc(t.input) + '</code></td>' +
+        '<td><code>' + esc(t.output) + '</code></td><td class="id">' + t.score + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    if (p.algo && p.algo.title) {
+      h += '<h4>算法思路</h4><p>' + esc(p.algo.title) + '</p>' +
+        '<div class="muted">逐步可视化脚本在数据层的 <code>algo.viz</code> 字段，可在第二轮控制台按步播放。</div>';
+    }
+    if (p.std && p.std.code) {
+      h += '<details class="tpl" style="margin-top:14px"><summary><b>参考实现（std）</b>' +
+        '<span class="badge" style="margin-left:auto">C++17</span></summary>' +
+        '<div class="body"><pre class="code">' + esc(p.std.code) + '</pre></div></details>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
 
   function chip(label, on, attr) {
     return '<button class="chip' + (on ? ' on' : '') + '" ' + attr + '>' + esc(label) + '</button>';
@@ -563,9 +689,9 @@
         (ol.length ? '<div>' + ol.map(function (m) { return '<span class="tag v">' + esc(m.name) + '</span>'; }).join('') + '</div>'
           : '<div class="muted" style="font-size:11.5px">大纲无对应条目（已确认）</div>') +
         '<div class="meta">' +
-        '<a href="round2/index.html#/knowledge/' + esc(s.id) + '" target="_blank" rel="noopener">知识卡 ↗</a>' +
-        (ps.length ? ' · <a href="round2/index.html#/problem/' + esc(ps[0].id) + '" target="_blank" rel="noopener">首题 ' + esc(ps[0].id.toUpperCase()) + ' ↗</a>' : '') +
-        (dl.length ? ' · <a href="' + esc(dl[0].url) + '" target="_blank" rel="noopener">讲义 ' + dl[0].no + ' ↗</a>' : '') +
+        '<a href="#/cards/' + esc(s.id) + '">知识卡</a>' +
+        (ps.length ? ' · <a href="#/problem/' + esc(ps[0].id) + '">首题 ' + esc(ps[0].id.toUpperCase()) + '</a>' : '') +
+        (dl.length ? ' · <a href="#/daily/' + esc(dl[0].no) + '">讲义 ' + esc(dl[0].no) + '</a>' : '') +
         '</div></div>';
     });
     h += '</div>';
@@ -804,20 +930,495 @@
     return h;
   }
 
+  /* ---------------------------- 5.9 每日讲义 ---------------------------- */
+  function viewDaily() {
+    var L = lessons();
+    if (!L.length) return '<div class="empty">讲义索引尚未加载</div>';
+
+    var covered = {};
+    L.forEach(function (l) { (l.topics || []).forEach(function (t) { covered[t] = (covered[t] || 0) + 1; }); });
+
+    var bodies = dailyLessons().lessons;
+    var bodyByNo = {};
+    bodies.forEach(function (b) { bodyByNo[b.no] = b; });
+
+    var h = pageHead('DAILY · ' + L.length, '每日讲义：' + L.length + ' 期「讲义 + 可编译实现」成对内容',
+      '讲义正文（七段式 Markdown）已转成站内静态页，配套 <code>.cpp</code> 整份内嵌可折叠；索引数据仍是 ' +
+      '<a href="data/daily/index.js" target="_blank" rel="noopener">data/daily/index.js</a>，与 ' +
+      'round2 的 daily-links.js 是同一份映射的两个方向。共覆盖 ' + Object.keys(covered).length + ' 个考点。');
+
+    h += '<div class="panel" style="padding:6px 8px"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>期</th><th>主题</th><th>等级</th><th>覆盖考点</th><th>正文</th><th>源仓库</th></tr></thead><tbody>';
+    L.forEach(function (l) {
+      var b = bodyByNo[l.no];
+      h += '<tr><td class="id">' + String(l.no).padStart(4, '0') + '</td>' +
+        '<td class="t"><a href="#/daily/' + l.no + '">' + esc(l.title) + '</a></td>' +
+        '<td><span class="badge">' + esc(l.level) + '</span></td>' +
+        '<td>' + (l.topics || []).map(function (t) {
+          return '<a class="tag" href="#/cards/' + esc(t) + '">' + esc(sylName(t)) + '</a>';
+        }).join('') + '</td>' +
+        '<td>' + (b ? nf(b.mdChars) + ' 字 · <a href="#/daily/' + l.no + '">阅读</a>'
+          : '<span class="muted">未提取</span>') + '</td>' +
+        '<td><a href="' + esc(b ? b.src : 'https://github.com/Peter1384345/cpp-daily') + '" target="_blank" rel="noopener">原文 ↗</a></td></tr>';
+    });
+    h += '</tbody></table></div></div>';
+    return h;
+  }
+
+  function viewDailyLesson(no) {
+    var b = dailyLessons().lessons.filter(function (x) { return String(x.no) === String(no); })[0];
+    if (!b) return '<div class="err">找不到该期讲义：' + esc(no) + '</div>';
+    var all = dailyLessons().lessons;
+    var i = all.indexOf(b);
+    var prev = all[i - 1], next = all[i + 1];
+
+    var h = '<div class="toolbar"><a class="btn" href="#/daily">← 讲义目录</a>' +
+      (prev ? '<a class="btn" href="#/daily/' + prev.no + '">← 第 ' + prev.no + ' 期</a>' : '') +
+      (next ? '<a class="btn" href="#/daily/' + next.no + '">第 ' + next.no + ' 期 →</a>' : '') +
+      '<a class="btn" href="' + esc(b.src) + '" target="_blank" rel="noopener">GitHub 原文 ↗</a>' +
+      '<span class="count">' + nf(b.mdChars) + ' 字符 · 源码 ' + nf(b.cppChars) + ' 字符</span></div>';
+
+    h += '<div class="panel"><div class="reader">' +
+      '<div class="rmeta">cpp-daily · ' + String(b.no).padStart(4, '0') + '_' + esc(b.slug) +
+      ' · ' + (b.topics || []).map(function (t) {
+        return '<a class="tag" href="#/cards/' + esc(t) + '">' + esc(sylName(t)) + '</a>';
+      }).join(' ') + '</div>' +
+      b.html +
+      (b.code ? '<details class="tpl" style="margin-top:16px"><summary><b>配套可编译实现</b>' +
+        '<span class="badge" style="margin-left:auto">' + String(b.no).padStart(4, '0') + '_' + esc(b.slug) + '.cpp</span></summary>' +
+        '<div class="body"><pre class="code">' + esc(b.code) + '</pre></div></details>' : '') +
+      '</div></div>';
+    return h;
+  }
+
+  /* ---------------------------- 5.10 知识卡 ---------------------------- */
+  function viewCards() {
+    if (state.arg) return viewCard(state.arg);
+    var C = cards(), S = syllabus();
+    if (!Object.keys(C).length) return '<div class="empty">知识卡数据尚未加载</div>';
+
+    var cats = [];
+    S.forEach(function (s) { if (cats.indexOf(s.cat) < 0) cats.push(s.cat); });
+
+    var refBy = {};
+    problems().forEach(function (p) {
+      (p.knowledge || []).forEach(function (k) { (refBy[k] = refBy[k] || []).push(p); });
+    });
+
+    var q = state.q.trim().toLowerCase();
+    var list = S.filter(function (s) {
+      if (state.cardCat && s.cat !== state.cardCat) return false;
+      var c = C[s.id];
+      if (!c) return false;
+      if (!q) return true;
+      return (s.id + ' ' + s.name + ' ' + c.definition + ' ' + (c.keyPoints || []).join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
+
+    var h = pageHead('CARDS · ' + Object.keys(C).length, '知识卡：' + Object.keys(C).length + ' 张（按考点 id 一张）',
+      '定义、要点、复杂度、易错点、模板与适用题型全部来自 <a href="round2/js/data/cards-A.js" target="_blank" rel="noopener">round2/js/data/cards-A..C.js</a>，' +
+      '本站直接渲染正文并按考点 id 与本仓库的题库、讲义、大纲映射互相跳转。');
+
+    h += '<div class="toolbar"><div class="chips">' +
+      chip('全部 ' + list.length, !state.cardCat, 'data-ccat=""') +
+      cats.map(function (c) {
+        var n = S.filter(function (s) { return s.cat === c && C[s.id]; }).length;
+        return chip(c + ' ' + n, state.cardCat === c, 'data-ccat="' + esc(c) + '"');
+      }).join('') + '</div><span class="count">' + list.length + ' 张</span></div>';
+
+    h += '<div class="grid c3">';
+    list.forEach(function (s) {
+      var c = C[s.id];
+      h += '<a class="card" href="#/cards/' + esc(s.id) + '" style="color:inherit">' +
+        '<h3>' + esc(s.name) + ' <span class="badge">L' + s.level + '</span></h3>' +
+        '<div class="meta" style="padding:0;margin:0;font-size:10.5px">' + esc(s.id) + '</div>' +
+        '<p>' + esc((c.definition || '').slice(0, 92)) + ((c.definition || '').length > 92 ? '…' : '') + '</p>' +
+        '<div class="meta">题目 ' + (refBy[s.id] || []).length + ' 道 · 要点 ' + (c.keyPoints || []).length + ' 条</div></a>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function viewCard(id) {
+    var c = cards()[id];
+    if (!c) return '<div class="err">找不到知识卡：' + esc(id) + '</div>';
+    var s = syllabus().filter(function (x) { return x.id === id; })[0] || { name: id, cat: '', level: 0 };
+    var ps = problems().filter(function (p) { return (p.knowledge || []).indexOf(id) >= 0; });
+    var dl = (CSP().dailyLinks || {})[id] || [];
+    var ol = (CSP().syllabusMap || {})[id] || [];
+    var pre = (CSP().prereq || []).filter(function (e) { return e[1] === id; });
+    var post = (CSP().prereq || []).filter(function (e) { return e[0] === id; });
+
+    var h = '<div class="toolbar"><a class="btn" href="#/cards">← 知识卡</a>' +
+      '<a class="btn" href="#/syllabus">考点图谱</a>' +
+      '<span class="count">' + esc(id) + ' · ' + esc(s.cat) + ' · L' + s.level + '</span></div>';
+
+    h += '<div class="panel"><div class="reader">' +
+      '<h1>' + esc(s.name) + '</h1>' +
+      '<div class="rmeta">' + esc(s.id) + ' · 引用题目 ' + ps.length + ' 道 · 讲义 ' + dl.length + ' 期</div>' +
+      '<h4>定义</h4><p>' + esc(c.definition || '') + '</p>' +
+      '<h4>关键要点</h4><ul>' + (c.keyPoints || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      (c.complexity ? '<h4>复杂度</h4><p>' + esc(c.complexity) + '</p>' : '') +
+      (c.pattern ? '<h4>适用题型</h4><p>' + esc(c.pattern) + '</p>' : '') +
+      ((c.pitfalls || []).length ? '<h4>常见坑</h4><ul>' +
+        c.pitfalls.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (c.template ? '<h4>模板</h4><pre class="code">' + esc(c.template) + '</pre>' : '') +
+      '<h4>关联</h4>' +
+      '<p>大纲对应：' + (ol.length ? ol.map(function (m) { return '<span class="tag v">' + esc(m.name) + '</span>'; }).join('')
+        : '<span class="muted">无对应条目（已确认）</span>') + '</p>' +
+      '<p>前置考点：' + (pre.length ? pre.map(function (e) {
+        return '<a class="tag" href="#/cards/' + esc(e[0]) + '">' + esc(sylName(e[0])) + '</a>';
+      }).join('') : '<span class="muted">无</span>') + '</p>' +
+      '<p>后继考点：' + (post.length ? post.map(function (e) {
+        return '<a class="tag" href="#/cards/' + esc(e[1]) + '">' + esc(sylName(e[1])) + '</a>';
+      }).join('') : '<span class="muted">无</span>') + '</p>' +
+      '<p>相关题目：' + (ps.length ? ps.map(function (p) {
+        return '<a class="tag" href="#/problem/' + esc(p.id) + '">' + esc(p.id.toUpperCase()) + ' ' + esc(p.title) + '</a>';
+      }).join('') : '<span class="muted">暂无</span>') + '</p>' +
+      '<p>相关讲义：' + (dl.length ? dl.map(function (d) {
+        return '<a class="tag g" href="#/daily/' + esc(d.no) + '">第 ' + d.no + ' 期 · ' + esc(d.title) + '</a>';
+      }).join('') : '<span class="muted">暂无</span>') + '</p>' +
+      '</div></div>';
+    return h;
+  }
+
+  /* ---------------------------- 5.11 路线图 ---------------------------- */
+  function viewRoadmap() {
+    var S = stages();
+    if (!S.length) return '<div class="empty">路线图数据尚未加载</div>';
+
+    var q = state.q.trim().toLowerCase();
+    var h = pageHead('ROADMAP · ' + S.length + ' 阶段 / ' + roadmapTopics() + ' 专题',
+      'S0 语言基础 → S1 CSP-J → S2 CSP-S → S3 NOIP：' + roadmapTopics() + ' 个专题就地展开',
+      '每个阶段的定位、验收标准、专题清单、演示代码与荐书都在本页。' +
+      '数据来自 <a href="roadmap/data/stages.js" target="_blank" rel="noopener">roadmap/data/stages.js</a>，与路线图站同一份；' +
+      '这里不再跳外站。');
+
+    h += '<div class="toolbar"><div class="chips">' +
+      chip('全部', !state.stage, 'data-stage=""') +
+      S.map(function (s) {
+        return chip(s.badge + ' ' + s.name.split(' · ')[0], state.stage === s.id, 'data-stage="' + esc(s.id) + '"');
+      }).join('') + '</div><span class="count">' + S.length + ' 阶段 · ' + roadmapTopics() + ' 专题</span></div>';
+
+    S.forEach(function (st) {
+      if (state.stage && st.id !== state.stage) return;
+      var topics = (st.topics || []).filter(function (t) {
+        if (!q) return true;
+        return (t.title + ' ' + (t.items || []).join(' ') + ' ' + (t.tag || '')).toLowerCase().indexOf(q) >= 0;
+      });
+      if (q && !topics.length && (st.name + st.desc).toLowerCase().indexOf(q) < 0) return;
+
+      h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>' +
+        '<span class="badge d2">' + esc(st.badge) + '</span>' + esc(st.name) +
+        '<span class="more muted">' + (st.topics || []).length + ' 专题 · 荐书 ' + (st.books || []).length + ' 本</span></div>' +
+        '<p>' + esc(st.desc) + '</p>' +
+        '<div class="tbl-wrap"><table class="tbl"><tbody>' +
+        (st.goals || []).map(function (g) {
+          return '<tr><td class="id" style="width:96px">' + esc(g.k) + '</td><td class="t">' + esc(g.v) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div style="margin:10px 0 4px">' + (st.books || []).map(function (b) {
+          return '<span class="tag g">' + esc(b.emoji || '') + ' ' + esc(b.name) + ' · ' + esc(b.note) + '</span>';
+        }).join('') + '</div>';
+
+      h += '<div class="rows" style="gap:6px;margin-top:10px">';
+      topics.forEach(function (t) {
+        h += '<details class="tpl"><summary><b>' + esc(t.icon || '') + ' ' + esc(t.title) + '</b>' +
+          (t.tag ? '<span class="badge" style="margin-left:auto">' + esc(t.tag) + '</span>' : '') +
+          '</summary><div class="body"><ul>' +
+          (t.items || []).map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') +
+          '</ul>' + (t.demo ? '<pre class="code">' + esc(t.demo) + '</pre>' : '') + '</div></details>';
+      });
+      h += '</div></div>';
+    });
+
+    /* 赛历 */
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>年度赛历' +
+      '<span class="more muted">' + calendar().length + ' 个节点</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>时间</th><th>节点</th><th>说明</th></tr></thead><tbody>' +
+      calendar().map(function (c) {
+        return '<tr><td class="id">' + esc(c.date) + '</td><td class="t">' + esc(c.title) +
+          (c.hot ? ' <span class="badge d4">重点</span>' : '') + '</td><td class="dim">' + esc(c.desc) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+
+    /* 资源 */
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>资源清单' +
+      '<span class="more muted">' + resources().length + ' 项</span></div><div class="grid c3">' +
+      resources().map(function (r) {
+        return '<div class="card"><h3>' + esc(r.name) + ' <span class="badge">' + esc(r.type) + '</span></h3>' +
+          '<p>' + esc(r.desc) + '</p>' +
+          (r.link ? '<div class="meta"><a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.link) + ' ↗</a></div>' : '') +
+          '</div>';
+      }).join('') + '</div></div>';
+
+    /* FAQ */
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>常见问题' +
+      '<span class="more muted">' + faq().length + ' 条</span></div><div class="rows" style="gap:6px">' +
+      faq().map(function (f) {
+        return '<details class="tpl"><summary><b>' + esc(f.q) + '</b></summary>' +
+          '<div class="body"><p>' + esc(f.a) + '</p></div></details>';
+      }).join('') + '</div></div>';
+    return h;
+  }
+
+  /* ---------------------------- 5.12 CodeQuest 28 天 ---------------------------- */
+  function viewCodequest() {
+    var C = cq();
+    if (!C.days.length) return '<div class="empty">课程数据尚未加载</div>';
+    if (state.arg) return viewCodequestDay(state.arg);
+
+    var q = state.q.trim().toLowerCase();
+    var list = C.days.filter(function (d) {
+      if (!q) return true;
+      return (d.title + ' ' + stripTags(d.conceptHtml) + ' ' + (d.keyPoints || []).join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
+
+    var h = pageHead('CODEQUEST · ' + C.days.length + ' 天', 'CodeQuest：' + C.days.length + ' 天 C++ 入门路径（站内正文）',
+      '每天的正文段落、要点、2 道随堂题（含答案解析）与实战任务都在站内渲染，数据由 <code>course.html</code> 与 ' +
+      '<code>assets/course-data-ext.js</code> 只读提取。配套视频是哔哩哔哩托管媒体，只给外链（不下载、不镜像）。');
+
+    h += '<div class="toolbar"><div class="chips">' + chip('全部 ' + C.days.length, true, '') + '</div>' +
+      '<span class="count">' + list.length + ' 天 · 随堂题 ' + C.days.reduce(function (a, d) { return a + d.quizzes.length; }, 0) + ' 道</span></div>';
+
+    h += '<div class="grid c3">';
+    list.forEach(function (d) {
+      h += '<a class="card" href="#/codequest/' + d.day + '" style="color:inherit">' +
+        '<h3><span class="badge d2">D' + d.day + '</span> ' + esc(d.title) + '</h3>' +
+        '<p>' + esc(stripTags(d.conceptHtml).slice(0, 86)) + '…</p>' +
+        '<div class="meta">要点 ' + d.keyPoints.length + ' · 随堂题 ' + d.quizzes.length +
+        (d.video ? ' · 有视频 ↗' : '') + '</div></a>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function viewCodequestDay(day) {
+    var C = cq();
+    var i = -1;
+    C.days.forEach(function (d, k) { if (String(d.day) === String(day)) i = k; });
+    if (i < 0) return '<div class="err">找不到第 ' + esc(day) + ' 天</div>';
+    var d = C.days[i], prev = C.days[i - 1], next = C.days[i + 1];
+
+    var h = '<div class="toolbar"><a class="btn" href="#/codequest">← 28 天目录</a>' +
+      (prev ? '<a class="btn" href="#/codequest/' + prev.day + '">← D' + prev.day + '</a>' : '') +
+      (next ? '<a class="btn" href="#/codequest/' + next.day + '">D' + next.day + ' →</a>' : '') +
+      (d.video ? '<a class="btn primary" href="https://www.bilibili.com/video/' + esc(d.video.bvid) +
+        '?p=' + d.video.page + '" target="_blank" rel="noopener">配套视频 ↗</a>' : '') +
+      '<span class="count">第 ' + d.day + ' 天 / ' + C.days.length + '</span></div>';
+
+    h += '<div class="panel"><div class="reader">' +
+      '<h1>D' + d.day + ' · ' + esc(d.title) + '</h1>' +
+      '<div class="rmeta">正文来源 codequest-cpp · course.html / course-data-ext.js</div>' +
+      '<div class="course-text">' + d.conceptHtml + '</div>' +
+      '<h4>今日要点</h4><ul>' + d.keyPoints.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>';
+
+    h += '<h4>随堂题（' + d.quizzes.length + ' 道）</h4>';
+    d.quizzes.forEach(function (qz, n) {
+      h += '<div class="quiz"><div class="q-hd">Q' + (n + 1) + ' · ' + esc(qz.question) + '</div>';
+      if (qz.code) h += '<pre class="code">' + esc(qz.code) + '</pre>';
+      if (qz.type === 'choice' && qz.options.length) {
+        h += '<ol class="opts">' + qz.options.map(function (o, k) {
+          var cls = (k === qz.answer) ? ' class="ok"' : '';
+          return '<li' + cls + '>' + String.fromCharCode(65 + k) + '. ' + esc(o) + '</li>';
+        }).join('') + '</ol>';
+      }
+      if (qz.type === 'fill' && qz.answers.length) {
+        h += '<div class="muted">可接受答案：' + qz.answers.map(function (a) { return '<code>' + esc(a) + '</code>'; }).join(' / ') + '</div>';
+      }
+      h += '<details class="tpl" style="margin-top:8px"><summary><b>答案与解析</b></summary><div class="body">' +
+        (qz.type === 'choice' ? '<p><b>答案</b> · ' + String.fromCharCode(65 + qz.answer) + '. ' + esc(qz.options[qz.answer] || '') + '</p>' : '') +
+        '<p>' + esc(qz.explanation) + '</p>' +
+        ((qz.hints || []).length ? '<p class="muted"><b>提示阶梯</b> · ' + qz.hints.map(esc).join(' / ') + '</p>' : '') +
+        '</div></details></div>';
+    });
+
+    if (d.challenge) {
+      h += '<h4>实战任务 · ' + esc(d.challenge.title) + '</h4>' +
+        '<div class="course-text">' + d.challenge.descriptionHtml + '</div>' +
+        (d.challenge.link ? '<p><a class="btn" href="' + esc(d.challenge.link) + '" target="_blank" rel="noopener">' +
+          esc(d.challenge.linkText || '去提交') + ' ↗</a></p>' : '') +
+        (d.challenge.starterCode ? '<details class="tpl"><summary><b>起步代码</b></summary><div class="body">' +
+          '<pre class="code">' + esc(d.challenge.starterCode) + '</pre></div></details>' : '');
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  /* ---------------------------- 5.13 第一轮复习 ---------------------------- */
+  function viewFirst() {
+    var F = fr();
+    if (!F.pages.length) return '<div class="empty">第一轮数据尚未加载</div>';
+    if (state.arg) return viewFirstPage(state.arg);
+
+    var h = pageHead('FIRST ROUND · ' + F.pages.length + ' 页',
+      '第一轮备考：' + F.pages.length + ' 个页面的正文已全部搬进站内',
+      '页序与原站一致：总览 → 路线 → 两轮对比 → 频次 → 重点清单 → 阅读程序 → 完善程序 → 方法论 → 冲刺计划 → 考场守则 → 在线刷题（' +
+      frQuiz().meta.total + ' 道真题单选）→ 真题 PDF → 资源导航。原站 <a href="https://peter1384345.github.io/csp-s-preparation/docs/" target="_blank" rel="noopener">csp-s-preparation/docs ↗</a> 保留不动。');
+
+    h += '<div class="grid c3">';
+    F.pages.forEach(function (p, i) {
+      h += '<a class="card" href="#/first/' + esc(p.id) + '" style="color:inherit">' +
+        '<h3><span class="badge">' + (i + 1) + '</span> ' + esc(p.title) + '</h3>' +
+        '<p>' + esc((p.desc || stripTags(p.html)).slice(0, 88)) + '…</p>' +
+        '<div class="meta">' + nf(stripTags(p.html).length) + ' 字 · 源站 docs/' + esc(p.id) + '.html</div></a>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function viewFirstPage(id) {
+    var F = fr();
+    var idx = -1;
+    F.pages.forEach(function (p, k) { if (p.id === id) idx = k; });
+    if (idx < 0) return '<div class="err">找不到第一轮页面：' + esc(id) + '</div>';
+    var p = F.pages[idx], prev = F.pages[idx - 1], next = F.pages[idx + 1];
+
+    var h = '<div class="toolbar"><a class="btn" href="#/first">← 第一轮目录</a>' +
+      (prev ? '<a class="btn" href="#/first/' + esc(prev.id) + '">← ' + esc(prev.title) + '</a>' : '') +
+      (next ? '<a class="btn" href="#/first/' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '') +
+      '<a class="btn" href="https://peter1384345.github.io/csp-s-preparation/docs/' + esc(p.id) + '.html" target="_blank" rel="noopener">原页 ↗</a>' +
+      '<span class="count">' + (idx + 1) + ' / ' + F.pages.length + ' · ' + nf(stripTags(p.html).length) + ' 字</span></div>';
+
+    h += '<div class="panel"><div class="reader">' + p.html;
+
+    if (id === 'quiz') {
+      var Q = frQuiz();
+      h += '<h4>真题单选 ' + Q.meta.total + ' 道（' + Q.meta.years.join('/') + '）</h4>' +
+        '<p class="muted">分档：' + Object.keys(Q.meta.byCat).map(function (k) {
+          return k + ' ' + Q.meta.byCat[k] + ' 道';
+        }).join(' · ') + '。先自己做，再展开「答案与解析」。</p>';
+      Q.questions.forEach(function (qq) {
+        h += '<div class="quiz"><div class="q-hd">' + esc(qq.y) + ' 第 ' + qq.n + ' 题 · ' + esc(qq.topic) +
+          ' <span class="badge d3">' + esc(qq.cat) + '</span></div>' +
+          '<p>' + esc(qq.stem) + '</p><ol class="opts">' + qq.opts.map(function (o, k) {
+            return '<li>' + String.fromCharCode(65 + k) + '. ' + esc(o) + '</li>';
+          }).join('') + '</ol>' +
+          '<details class="tpl"><summary><b>答案与解析</b></summary><div class="body">' +
+          '<p><b>答案</b> · ' + String.fromCharCode(65 + qq.ans) + '. ' + esc(qq.opts[qq.ans]) + '</p>' +
+          '<p><b>考点</b> · ' + esc(qq.k) + '</p><p><b>解析</b> · ' + esc(qq.s) + '</p>' +
+          '<p class="muted"><b>错因提醒</b> · ' + esc(qq.w) + '</p></div></details></div>';
+      });
+    }
+    if (id === 'papers') {
+      h += '<h4>文件索引</h4><p>' + esc(papers().meta.reason) +
+        ' 本仓库不复制 PDF，完整索引（年份 / 类型 / 字节数 / sha256）见 <a href="#/papers">真题索引</a>。</p>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  /* ---------------------------- 5.14 真题索引 ---------------------------- */
+  function viewPapers() {
+    var P = papers();
+    if (!P.files.length) return '<div class="empty">真题索引尚未加载</div>';
+    var q = state.q.trim().toLowerCase();
+    var list = P.files.filter(function (f) {
+      if (!q) return true;
+      return (f.file + ' ' + f.year + ' ' + f.kind).toLowerCase().indexOf(q) >= 0;
+    });
+
+    var h = pageHead('PAPERS · ' + P.meta.files + ' 个文件 / ' + (P.meta.bytes / 1048576).toFixed(1) + ' MB',
+      '真题索引：可检索，但二进制不进本仓库',
+      esc(P.meta.reason) + ' 这里登记元数据与源站地址，做题与打印请去源站。');
+
+    h += '<div class="panel" style="padding:8px 10px"><b style="font-size:12.5px">为什么不内置</b>' +
+      '<p class="muted" style="margin:4px 0 0">' + esc(P.meta.reason) + '</p>' +
+      '<p class="muted" style="margin:4px 0 0">边界依据：团队约定「各仓库 papers/ 下真题 PDF 属存档与 CCF 版权素材，不参与重构、不做二次分发」。' +
+      '整合站只做索引与跳转，因此这里没有 PDF 正文，也没有替代正文。</p></div>';
+
+    h += '<div class="toolbar"><div class="chips">' + chip('全部 ' + P.meta.files, true, '') + '</div>' +
+      '<span class="count">' + list.length + ' 个文件</span></div>';
+
+    h += '<div class="panel" style="padding:6px 8px"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>年份</th><th>类型</th><th>文件</th><th>大小</th><th>sha256</th><th>打开</th></tr></thead><tbody>';
+    list.forEach(function (f) {
+      h += '<tr><td class="id">' + esc(f.year || '—') + '</td>' +
+        '<td><span class="badge d2">' + esc(f.kind) + '</span></td>' +
+        '<td class="t">' + esc(f.file) + '</td>' +
+        '<td class="id">' + (f.bytes / 1024).toFixed(0) + ' KB</td>' +
+        '<td class="id">' + esc(f.sha256) + '</td>' +
+        '<td><a href="' + esc(f.live) + '" target="_blank" rel="noopener">源站 ↗</a> · ' +
+        '<a href="' + esc(f.src) + '" target="_blank" rel="noopener">仓库 ↗</a></td></tr>';
+    });
+    h += '</tbody></table></div></div>';
+    return h;
+  }
+
+  /* ---------------------------- 5.15 资料库索引 ---------------------------- */
+  function viewFiles() {
+    var M = fileManifest();
+    if (!M.files.length) return '<div class="empty">资料库索引尚未加载</div>';
+    var q = state.q.trim().toLowerCase();
+    var kinds = Object.keys(M.byKind || {});
+
+    var list = M.files.filter(function (f) {
+      if (state.kind && f[4] !== state.kind) return false;
+      if (!q) return true;
+      return (f[0] + ' ' + f[3] + ' ' + f[4]).toLowerCase().indexOf(q) >= 0;
+    });
+    var shown = list.slice(0, 160);
+
+    var h = pageHead('FILES · ' + nf(M.count) + ' 件 / ' + (M.bytes / 1048576).toFixed(0) + ' MB',
+      '资料实体库：可检索清单，正文不进本仓库',
+      'noi-2027-plan/files/ 是 774 MB 的资料实体库（Word / PDF / PPT / 代码 / 文本），约定「只增不改」。' +
+      '整合站只复制清单（路径、字节数、扩展名、类别），不复制任何文件本体；在线预览仍在 ' +
+      '<a href="https://peter1384345.github.io/noi-2027-plan/archive.html" target="_blank" rel="noopener">archive.html ↗</a>（依赖 vendor 化的 docx-preview / SheetJS / Prism）。');
+
+    h += '<div class="toolbar"><div class="chips">' +
+      chip('全部 ' + nf(M.count), !state.kind, 'data-kind=""') +
+      kinds.map(function (k) {
+        return chip(k + ' ' + M.byKind[k][0] + ' 件 / ' + (M.byKind[k][1] / 1048576).toFixed(0) + ' MB',
+          state.kind === k, 'data-kind="' + esc(k) + '"');
+      }).join('') + '</div><span class="count">' + nf(list.length) + ' 件命中 · 显示前 ' + shown.length + ' 条</span></div>';
+
+    h += '<div class="panel" style="padding:6px 8px"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>路径</th><th>大小</th><th>扩展名</th><th>类别</th></tr></thead><tbody>';
+    shown.forEach(function (f) {
+      h += '<tr><td class="t" style="word-break:break-all">' + esc(f[0]) + '</td>' +
+        '<td class="id">' + (f[1] >= 1048576 ? (f[1] / 1048576).toFixed(1) + ' MB' : (f[1] / 1024).toFixed(0) + ' KB') + '</td>' +
+        '<td class="id">' + esc(f[3]) + '</td>' +
+        '<td><span class="badge">' + esc(f[4]) + '</span></td></tr>';
+    });
+    h += '</tbody></table></div></div>';
+
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>边界与理由</div>' +
+      '<div class="grid c3">' +
+      '<div class="card"><h3>为什么只索引</h3><p>' + nf(M.count) + ' 件 / ' + (M.bytes / 1048576).toFixed(0) +
+      ' MB 的二进制与扫描件，镜像进整合站会让仓库体积翻几十倍，且 GhP 有 1 GB 站点上限。</p></div>' +
+      '<div class="card"><h3>为什么只增不改</h3><p>files/ 是资料实体库，团队约定不进常规代码评审；整合站只读清单，任何文件变动回到 noi-2027-plan。</p></div>' +
+      '<div class="card"><h3>怎么读正文</h3><p>在 archive.html 里按目录浏览或模糊搜索，PDF 交给浏览器原生阅读器，Word/Excel 由 vendor 库就地预览。</p>' +
+      '<div class="meta"><a href="https://peter1384345.github.io/noi-2027-plan/archive.html" target="_blank" rel="noopener">打开资料库 ↗</a></div></div>' +
+      '</div></div>';
+    return h;
+  }
+
+  function stripTags(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  }
+
   /* ======================= 6. 路由 ======================== */
 
-  var state = { view: 'overview', arg: null, q: '', tier: '', sylMode: 'points', sylCat: '', tplCat: '', kbCat: '', kbId: null };
+  var state = {
+    view: 'overview', arg: null, q: '', tier: '', sylMode: 'points', sylCat: '', tplCat: '',
+    kbCat: '', kbId: null, stage: '', cardCat: '', kind: ''
+  };
 
   var NEEDS = {
-    overview: ['meta', 'problems', 'kb'],
+    overview: ['meta', 'problems', 'kb', 'roadmap', 'codequest', 'first', 'files'],
     sites: [],
     dedup: [],
+    roadmap: ['roadmap'],
+    codequest: ['codequest'],
     problems: ['meta', 'problems'],
+    problem: ['meta', 'problems'],
     syllabus: ['meta', 'problems'],
+    cards: ['meta', 'problems'],
     templates: ['meta'],
     kb: ['meta', 'kb'],
     plan: ['meta'],
-    daily: ['meta']
+    daily: ['lessons'],
+    first: ['first'],
+    papers: ['first'],
+    files: ['files']
   };
 
   function parseHash() {
@@ -833,8 +1434,9 @@
     var r = parseHash();
     if (!NEEDS[r.view]) r.view = 'overview';
     state.view = r.view;
+    state.arg = r.arg;
     state.kbId = (r.view === 'kb' && r.arg) ? r.arg : null;
-    renderNav(r.view);
+    renderNav(r.view === 'problem' ? 'problems' : r.view);
 
     var box = byId('view');
     var needs = NEEDS[r.view] || [];
@@ -845,7 +1447,7 @@
     var p = Promise.all(needs.map(ensure));
     p.then(function () {
       refreshCounts();
-      renderNav(r.view);
+      renderNav(r.view === 'problem' ? 'problems' : r.view);
       box.innerHTML = views[r.view]();
       byId('view').scrollTop = 0;
       window.scrollTo({ top: 0 });
@@ -859,15 +1461,28 @@
     overview: viewOverview,
     sites: viewSites,
     dedup: viewDedup,
+    roadmap: viewRoadmap,
+    codequest: viewCodequest,
     problems: viewProblems,
+    problem: function () { return viewProblem(state.arg); },
     syllabus: viewSyllabus,
+    cards: viewCards,
     templates: viewTemplates,
     kb: viewKb,
     plan: viewPlan,
-    daily: viewDaily
+    daily: function () {
+      if (state.arg) return viewDailyLesson(state.arg);
+      return viewDaily();
+    },
+    first: viewFirst,
+    papers: viewPapers,
+    files: viewFiles
   };
 
   /* ======================= 7. 交互 ======================== */
+
+  var SEARCHABLE = ['problems', 'syllabus', 'templates', 'kb', 'cards', 'roadmap',
+    'codequest', 'first', 'papers', 'files', 'daily'];
 
   function bind() {
     window.addEventListener('hashchange', render);
@@ -878,7 +1493,7 @@
       clearTimeout(timer);
       timer = setTimeout(function () {
         state.q = q.value;
-        if (['problems', 'syllabus', 'templates', 'kb'].indexOf(state.view) >= 0) render();
+        if (SEARCHABLE.indexOf(state.view) >= 0) render();
       }, 140);
     });
     document.addEventListener('keydown', function (e) {
@@ -887,13 +1502,16 @@
     });
 
     document.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('[data-tier],[data-cat],[data-tcat],[data-kcat],[data-mode]') : null;
+      var t = e.target.closest ? e.target.closest('[data-tier],[data-cat],[data-tcat],[data-kcat],[data-mode],[data-stage],[data-ccat],[data-kind]') : null;
       if (!t) return;
       if (t.hasAttribute('data-tier')) { state.tier = t.getAttribute('data-tier'); render(); }
       else if (t.hasAttribute('data-cat')) { state.sylCat = t.getAttribute('data-cat'); render(); }
       else if (t.hasAttribute('data-tcat')) { state.tplCat = t.getAttribute('data-tcat'); render(); }
       else if (t.hasAttribute('data-kcat')) { state.kbCat = t.getAttribute('data-kcat'); render(); }
       else if (t.hasAttribute('data-mode')) { state.sylMode = t.getAttribute('data-mode'); render(); }
+      else if (t.hasAttribute('data-stage')) { state.stage = t.getAttribute('data-stage'); render(); }
+      else if (t.hasAttribute('data-ccat')) { state.cardCat = t.getAttribute('data-ccat'); render(); }
+      else if (t.hasAttribute('data-kind')) { state.kind = t.getAttribute('data-kind'); render(); }
     });
   }
 

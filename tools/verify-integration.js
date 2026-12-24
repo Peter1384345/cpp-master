@@ -9,6 +9,8 @@
  *   5. 知识库文章 id 唯一、blocks 类型合法、空正文仅限「文集」已知缺口
  *   6. 目录边界：不得出现 papers/、docs/legacy/、files/、vendor/ 的复制
  *   7. 不得引用本机绝对路径
+ *   8. 原生化正文：路线图专题、CodeQuest 28 天、第一轮 13 页 + 30 题、19 期讲义、真题与资料索引
+ *   9. hub.js 引用的每个数据文件都必须真实存在（防线上 404）
  *
  * 用法：node tools/verify-integration.js [--verbose]
  * ==========================================================================*/
@@ -142,6 +144,94 @@ ok(badBlock.length === 0, '知识库 block 类型非法：' + badBlock.slice(0, 
 ok(emptyBlocks.length <= 7, '空正文文章数超出已知的 7 篇（文集）：' + emptyBlocks.length);
 ok(emptyBlocks.every(id => id.indexOf('essay-') === 0), '空正文文章应仅出现在 文集：' + emptyBlocks.slice(0, 5).join(','));
 
+/* ---------------------------- 原生化正文数据 ---------------------------- */
+load('roadmap/data/stages.js');
+load('roadmap/data/calendar.js');
+load('roadmap/data/resources.js');
+load('roadmap/data/faq.js');
+load('data/codequest/days.js');
+load('data/first-round/pages.js');
+load('data/first-round/quiz.js');
+load('data/first-round/papers.js');
+load('data/daily/lessons.js');
+load('data/noi/files-manifest.js');
+
+const STAGES = win.STAGES || [];
+const topics = STAGES.reduce((s, x) => s + (x.topics || []).length, 0);
+const CQ = win.CODEQUEST || { days: [], meta: {} };
+const FR = win.FIRST_ROUND || { pages: [] };
+const FQ = win.FIRST_QUIZ || { questions: [], meta: {} };
+const PAPERS = win.PAPER_INDEX || { files: [], meta: {} };
+const LESSON_BODIES = win.DAILY_LESSONS || { lessons: [] };
+const MANIFEST = win.FILE_MANIFEST || { files: [], count: 0, bytes: 0 };
+
+ok(STAGES.length === 4, '路线图阶段应为 4，实际 ' + STAGES.length);
+ok(topics === 28, '路线图专题应为 28，实际 ' + topics);
+ok(STAGES.every(s => s.name && s.desc && (s.goals || []).length && (s.topics || []).length),
+  '路线图每个阶段应包含名称/描述/目标/专题');
+ok(STAGES.every(s => (s.topics || []).every(t => t.title && (t.items || []).length)),
+  '路线图专题应包含标题与要点');
+
+ok(CQ.days.length === 28, 'CodeQuest 应为 28 天，实际 ' + CQ.days.length);
+ok(CQ.days.every((d, i) => d.day === i + 1), 'CodeQuest 天序号应连续 1–28');
+ok(CQ.days.every(d => d.title && d.conceptHtml && d.conceptHtml.length > 200),
+  'CodeQuest 每天应有标题与正文');
+ok(CQ.days.every(d => (d.keyPoints || []).length >= 3), 'CodeQuest 每天应至少有 3 条要点');
+ok(CQ.days.every(d => (d.quizzes || []).length === 2), 'CodeQuest 每天应恰好 2 道随堂题');
+ok(CQ.days.every(d => d.quizzes.every(q => q.question && q.explanation)),
+  '随堂题应包含题干与解析');
+ok(CQ.days.every(d => d.quizzes.every(q => q.type !== 'choice' ||
+  (typeof q.answer === 'number' && q.answer >= 0 && q.answer < q.options.length))),
+  '选择题答案下标应落在选项范围内');
+
+const FR_IDS = ['index', 'route', 'rounds', 'freq', 'choice', 'read', 'complete', 'method',
+  'plan', 'battle', 'quiz', 'papers', 'sites'];
+ok(FR.pages.length === 13, '第一轮页面应为 13，实际 ' + FR.pages.length);
+ok(FR_IDS.every((id, i) => FR.pages[i] && FR.pages[i].id === id), '第一轮页序应与原站一致');
+ok(FR.pages.every(p => p.html && p.html.length > 500), '第一轮每页应有正文');
+ok(FR.pages.every(p => !/<script|<nav|data-page-node-id|style=/.test(p.html)),
+  '第一轮正文不应残留脚本 / 导航 / 内联样式');
+ok(FR.pages.every(p => !/href="[a-z0-9_-]+\.html/.test(p.html)),
+  '第一轮正文内的 *.html 链接应改写为站内路由');
+ok(FR.pages.every(p => !/href="papers\//.test(p.html)),
+  '第一轮正文内的 papers/ 链接应改写为源站绝对地址');
+
+ok(FQ.questions.length === 30, '第一轮真题单选应为 30 道，实际 ' + FQ.questions.length);
+ok(FQ.questions.every(q => q.stem && q.opts.length === 4 && q.ans >= 0 && q.ans < 4),
+  '第一轮每道单选应有 4 个选项且答案合法');
+
+ok(PAPERS.files.length === 10, '真题索引应为 10 个文件，实际 ' + PAPERS.files.length);
+ok(PAPERS.files.every(f => f.file && f.bytes > 0 && /^[0-9a-f]{16}$/.test(f.sha256)),
+  '真题索引每条应有文件名/字节数/sha256');
+ok(PAPERS.files.every(f => /^https:\/\//.test(f.live) && /papers\//.test(f.live)),
+  '真题索引应给出源站绝对地址');
+ok(PAPERS.meta.reason && PAPERS.meta.reason.indexOf('CCF') >= 0, '真题索引应注明不内置的原因');
+
+ok(LESSON_BODIES.lessons.length === 19, '讲义正文应为 19 期，实际 ' + LESSON_BODIES.lessons.length);
+ok(LESSON_BODIES.lessons.every((l, i) => l.no === daily[i].no && l.slug === daily[i].slug),
+  '讲义正文期号应与索引一一对应');
+ok(LESSON_BODIES.lessons.every(l => l.html && l.html.length > 1500), '每期讲义应有正文');
+ok(LESSON_BODIES.lessons.every(l => !/```/.test(l.html)), '讲义正文不应残留 Markdown 代码围栏');
+ok(LESSON_BODIES.lessons.every(l => l.code && l.code.length > 200), '每期讲义应内嵌配套 .cpp');
+
+ok(MANIFEST.count === 1133 && MANIFEST.files.length === 1133,
+  '资料库清单应为 1133 件，实际 ' + MANIFEST.files.length);
+ok(MANIFEST.files.every(f => Array.isArray(f) && f.length === 6 && typeof f[0] === 'string'),
+  '资料库清单每条应为 [路径, 字节数, mtime, 扩展名, 类别, hash]');
+ok(MANIFEST.files.reduce((s, f) => s + f[1], 0) === MANIFEST.bytes,
+  '资料库清单字节数应与汇总一致');
+
+/* ---------------------------- hub.js 引用的数据文件 ---------------------------- */
+const hubSrc = fs.readFileSync(path.join(ROOT, 'assets/hub.js'), 'utf8');
+const gFrom = hubSrc.indexOf('var GROUPS = {');
+const gTo = hubSrc.indexOf('function ensure', gFrom);
+ok(gFrom > 0 && gTo > gFrom, 'hub.js 里找不到 GROUPS 数据组定义');
+const refs = new Set();
+hubSrc.slice(gFrom, gTo).replace(/'((?:round2|data|roadmap)\/[^']+\.js)'/g, (m, p) => { refs.add(p); return m; });
+ok(refs.size >= 20, 'hub.js 数据组引用过少，可能解析失败：' + refs.size);
+const missingRefs = Array.from(refs).filter(p => !exists(p));
+ok(missingRefs.length === 0, 'hub.js 引用了不存在的数据文件：' + missingRefs.join(', '));
+
 /* ---------------------------- 目录边界 ---------------------------- */
 function exists(rel) { return fs.existsSync(path.join(ROOT, rel)); }
 ok(!exists('papers'), '不应包含 papers/');
@@ -188,4 +278,8 @@ console.log('\n整合校验通过：' +
   prereq.length + ' 依赖边 / ' + outline.length + ' 大纲 / ' +
   Object.keys(map).length + ' 映射（' + mappedKeys + ' 有对应）/ ' +
   tpl.length + ' 模板 / ' + weeks.length + ' 周 / ' +
-  daily.length + ' 期讲义 / ' + kbArts + ' 篇知识库');
+  daily.length + ' 期讲义 / ' + kbArts + ' 篇知识库\n' +
+  '原生化正文：' + STAGES.length + ' 阶段 ' + topics + ' 专题 / ' +
+  CQ.days.length + ' 天课程 / ' + FR.pages.length + ' 页第一轮 + ' + FQ.questions.length + ' 题 / ' +
+  LESSON_BODIES.lessons.length + ' 期讲义正文 / ' +
+  PAPERS.files.length + ' 个真题索引 / ' + MANIFEST.count + ' 件资料索引');
