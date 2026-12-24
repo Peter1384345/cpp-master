@@ -1,0 +1,126 @@
+# C++master · 10 仓库整合站
+
+把 hzh 团队面向 CCF 信息学奥赛（CSP-J / CSP-S / NOIP）的 **10 个纯静态仓库**整合成一条可跑通的全链路：
+**内容生产 → 知识库 / 题库 → 站点呈现 → 在线评测 → 发布验证 → 归档与资料治理**。
+
+零框架、零构建、零依赖、无后端、无数据库，`git push` 到 GitHub Pages 即发布。
+
+> **仓库名说明**：本地目录为 `C++master`，但 GitHub 仓库名不允许 `+`，发布时使用等价名
+> **`cpp-master`**（Pages 地址形如 `https://<user>.github.io/cpp-master/`）。
+> 站内所有路径均为相对路径，放在任何子路径下都能直接打开。
+
+---
+
+## 1. 这份整合结果包含什么
+
+| 板块 | 内容 | 数据来源（唯一一份） |
+|---|---|---|
+| 整合总览 | 全链路七层、数据体检、四个入口 | 运行时实算 |
+| 站点矩阵 | 12 项资产的「内嵌 / 外链 / 只引用」台账 | `assets/hub.js` 台账 |
+| 去重清单 | D1–D10：证据 + 处理方式 | `docs/DEDUP.md` 同源 |
+| 考点图谱 | 90 条可命题考点 ↔ 198 条 NOI 大纲（映射 79/90） | `round2/js/data/syllabus.js`、`syllabus-map.js`、`data/noi/syllabus.js` |
+| 题库 | 75 题 × 5 测试点（共 375 点），难度筛选、考点反查 | `round2/js/data/problems-A..J.js` |
+| 模板库 | 66 个模板（大纲等级 / 复杂度 / 易错点） | `data/noi/templates.js` |
+| 知识库 | 73 篇（66 篇含正文，7 篇「文集」源仓库只有标题）正文块渲染 | `data/kb/*.js` |
+| 56 周计划 | 6 阶段 × 56 周 | `data/noi/weeks.js` |
+| 每日讲义 | 19 期索引 + 考点反查 + 源码/讲义外链 | `data/daily/index.js`、`round2/js/data/daily-links.js` |
+
+内嵌的成品站点：
+
+- `round2/` —— 第二轮备考控制台（题库 / 双通道在线评测 / 知识卡 / 算法逐步可视化 / 知识星图）
+- `roadmap/` —— OI 路线图（S0–S3 四阶段、36 专题、赛历、FAQ）
+- `roadmap/codequest/` —— CodeQuest 课程站（**唯一副本**，原 `codequest-cpp` 仓库与 `cpp-oi-roadmap/codequest/` 逐字节相同）
+
+---
+
+## 2. 目录结构
+
+```
+C++master/
+├── index.html              整合入口（本仓库唯一新增的页面）
+├── assets/hub.css          整合站样式（系统字体，无 CDN）
+├── assets/hub.js           数据装配 + 9 个视图 + hash 路由
+├── server.mjs              零依赖本地静态服务器（默认 8123）
+├── .nojekyll               关闭 GitHub Pages 的 Jekyll 处理
+├── docs/
+│   └── DEDUP.md            去重清单（D1–D10，含证据）
+├── tools/
+│   └── verify-integration.js  跨仓库数据层与目录边界校验
+├── round2/                 第二轮主线（index.html / js / css / tools / docs，不含 docs/legacy）
+│                           内容契约见 round2/docs/CONTENT-SCHEMA.md
+├── roadmap/                路线图主站（index.html / js / css / data / codequest / server.mjs）
+└── data/
+    ├── noi/                syllabus.js(198) weeks.js(56) templates.js(66)
+    ├── kb/                 知识库 13 个数据文件（73 篇，66 篇含正文）
+    └── daily/index.js      cpp-daily 的机器可读索引（19 期）
+```
+
+---
+
+## 3. 本地预览
+
+```bash
+node server.mjs          # 默认 8123
+node server.mjs 8080     # 指定端口
+```
+
+打开 **http://localhost:8123/**
+
+必须经由静态服务器访问：数据文件是 `<script>` 注入的，`file://` 直开会被浏览器的跨源策略挡住。
+
+内嵌站点各自也能独立访问：
+
+- http://localhost:8123/round2/index.html
+- http://localhost:8123/roadmap/index.html
+- http://localhost:8123/roadmap/codequest/cpp-olympiad-site/index.html
+
+---
+
+## 4. 校验
+
+整合站本身没有构建步骤，校验分两层：
+
+```bash
+# 第二轮内容与判题内核（75 题 × 5 测试点，逐点跑参考实现）
+node round2/tools/verify.js
+node round2/tools/verify-render.js
+node round2/tools/verify-starmap.js
+node round2/tools/verify-shared.js        # 与 docs/SHARED-SHA256 对账
+node round2/tools/check-map-outline.js data/noi/syllabus.js   # 90 考点 ↔ 198 大纲映射对账
+
+# 跨仓库数据层一致性（新增，见 tools/verify-integration.js）
+node tools/verify-integration.js
+```
+
+`tools/verify-integration.js` 检查：题库/考点/卡片/模板/大纲/周计划/知识库/讲义的数量、
+`knowledge` 与 `daily topics` 引用是否都能在考点表里解析、映射表下标与名称是否与大纲一致、
+以及本仓库是否误带了 `papers/`、`docs/legacy/`、`files/` 等不该出现的目录。
+
+> 在线评测依赖 Wandbox / Compiler Explorer 公共 API，离线或沙箱内 `verify-cpp.js` 会因 `fetch failed` 跳过网络部分。
+
+---
+
+## 5. 发布到 GitHub Pages
+
+```bash
+git remote add origin https://github.com/<user>/cpp-master.git
+git push -u origin main
+```
+
+仓库 Settings → Pages → Source 选 `main` / `(root)` 即可。站点为纯静态，无需 Actions。
+
+发布后地址：`https://<user>.github.io/cpp-master/`
+
+---
+
+## 6. 边界（刻意不包含）
+
+| 不包含 | 原因 | 替代 |
+|---|---|---|
+| `papers/`、`docs/papers/` 真题 PDF | 版权归 CCF 的第三方素材，不做二次分发 | 外链 `csp-s-preparation/docs/papers` |
+| `noi-2027-plan/files/` | 1133 件 / 807 MB 资料实体库，只增不改 | 外链 `noi-2027-plan/archive.html` |
+| `round2/docs/legacy/` | pro / review / second-round 三份只读存档 | 归档仓库外链（矩阵中标注） |
+| `vendor/` 与字体副本 | 只有 NOI 工作台的预览/搜索需要，整合站用系统字体 | 保留在源仓库 |
+| 5 个归档仓库的页面 | 已合并，只保留溯源价值 | 矩阵外链，不在本仓库演进 |
+
+详见 [docs/DEDUP.md](docs/DEDUP.md)。

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++master · 10 仓库整合站（CSP-J / CSP-S / NOIP）</title>
+<meta name="description" content="把 10 个静态仓库整合成一条全链路：内容生产 → 知识库/题库 → 站点呈现 → 在线评测 → 发布验证 → 归档治理。第二轮 75 题、90 考点、90 知识卡、NOI 大纲 198 条、66 模板、56 周计划、73 篇知识库、19 期讲义，全部就地可读。">
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23070b14'/><text x='32' y='42' font-size='26' font-family='monospace' font-weight='bold' fill='%2322e6ff' text-anchor='middle'>C++</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/overview">
+    <span class="brand-mark">C++</span>
+    <span class="brand-text">master<i>Integrated Station</i></span>
+  </a>
+  <div class="searchbox">
+    <input id="q" placeholder="搜索题目 / 考点 / 模板 / 知识库…（按 / 聚焦）" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </div>
+  <nav class="topnav">
+    <a href="round2/index.html" target="_blank" rel="noopener">第二轮 ↗</a>
+    <a href="roadmap/index.html" target="_blank" rel="noopener">路线图 ↗</a>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <b>零构建 · 纯静态</b><br>
+      无框架、无 CDN、无后端；数据以 <span style="font-family:var(--mono)">window.*</span> 脚本注入。<br><br>
+      <b>本地预览</b><br>
+      <span style="font-family:var(--mono)">node server.mjs 8123</span>
+    </div>
+  </aside>
+  <main id="view">
+    <div class="loading">正在装配数据层…</div>
+    <noscript>
+      <div class="err">本站的数据层由 <code>window.*</code> 脚本装配，需要启用 JavaScript。也可直接访问
+        <a href="round2/index.html">第二轮控制台</a> 或 <a href="roadmap/index.html">路线图</a>。</div>
+    </noscript>
+  </main>
+</div>
+
+<footer class="foot">
+  C++master · 10 个仓库整合为一份静态站点 ·
+  <span class="mono">round2 / roadmap / data(noi,kb,daily)</span> ·
+  归档站、papers/ 与 files/ 只按链接引用
+</footer>
+
+<script src="assets/hub.js"></script>
+</body>
+</html>
