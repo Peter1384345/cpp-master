@@ -3,55 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070809">
 <title>C++master · 10 仓库整合站（CSP-J / CSP-S / NOIP）</title>
 <meta name="description" content="把 10 个静态仓库整合成一条全链路：内容生产 → 知识库/题库 → 站点呈现 → 在线评测 → 发布验证 → 归档治理。第二轮 75 题题面与参考实现、90 考点与 90 张知识卡、路线图 28 专题、CodeQuest 28 天课程、第一轮 13 页正文 + 30 道真题单选、19 期讲义正文全部就地可读；真题 PDF 与 774 MB 资料实体做成可检索索引。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="C++master · 10 仓库整合站">
+<meta property="og:description" content="CSP-J / CSP-S / NOIP 全链路静态备考站：题库、考点、知识卡、模板、讲义、在线评测与发布验证，一份事实源。">
 <link rel="stylesheet" href="assets/hub.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23070b14'/><text x='32' y='42' font-size='26' font-family='monospace' font-weight='bold' fill='%2322e6ff' text-anchor='middle'>C++</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23070809'/><rect x='.5' y='.5' width='63' height='63' rx='13.5' fill='none' stroke='%23e6c184' stroke-opacity='.45'/><text x='32' y='42' font-size='25' font-family='monospace' font-weight='bold' fill='%23e6c184' text-anchor='middle'>C++</text></svg>">
 </head>
 <body>
 
+<a class="skip" href="#view">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <header class="topbar">
-  <a class="brand" href="#/overview">
+  <a class="brand" href="#/overview" aria-label="C++master · 整合总览">
     <span class="brand-mark">C++</span>
-    <span class="brand-text">master<i>Integrated Station</i></span>
+    <span class="brand-text"><b>C++master</b><i>Integrated Station</i></span>
   </a>
-  <div class="searchbox">
-    <input id="q" placeholder="搜索题目 / 考点 / 模板 / 知识库…（按 / 聚焦）" autocomplete="off" spellcheck="false">
+
+  <div class="searchbox" role="search">
+    <svg class="s-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.2"></circle><path d="M10.2 10.2 14 14" stroke-linecap="round"></path>
+    </svg>
+    <input id="q" type="search" placeholder="搜索题目 / 考点 / 模板 / 知识库…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
     <kbd>/</kbd>
   </div>
-  <nav class="topnav">
+
+  <nav class="topnav" aria-label="内嵌站点">
     <a href="#/first">第一轮</a>
     <a href="#/codequest">CodeQuest</a>
-    <a href="round2/index.html" target="_blank" rel="noopener">第二轮 ↗</a>
-    <a href="roadmap/index.html" target="_blank" rel="noopener">路线图 ↗</a>
+    <a href="round2/index.html" target="_blank" rel="noopener">第二轮 <span class="ext">↗</span></a>
+    <a href="roadmap/index.html" target="_blank" rel="noopener">路线图 <span class="ext">↗</span></a>
   </nav>
+
+  <div class="pills">
+    <button class="pill" id="judge-pill" type="button" title="点击重新探测评测通道">
+      <span class="dot load" id="judge-dot" aria-hidden="true"></span>
+      <span id="judge-text">评测探测中</span>
+    </button>
+    <span class="pill" id="version-pill" title="当前部署版本（GitHub 最新提交）">
+      <span id="version-text">main</span>
+    </span>
+  </div>
 </header>
 
 <div class="shell">
   <aside class="side">
-    <nav id="nav"></nav>
-    <div class="side-foot">
-      <b>零构建 · 纯静态</b><br>
-      无框架、无 CDN、无后端；数据以 <span style="font-family:var(--mono)">window.*</span> 脚本注入。<br><br>
-      <b>本地预览</b><br>
-      <span style="font-family:var(--mono)">node server.mjs 8123</span>
+    <nav id="nav" aria-label="站内导航"></nav>
+    <div class="side-foot" id="side-foot">
+      <div class="sf-hd"><span class="dot load"></span>系统状态</div>
+      <dl>
+        <dt>版本</dt><dd data-live="version-short">…</dd>
+        <dt>评测</dt><dd data-live="judge-short">探测中</dd>
+        <dt>本机进度</dt><dd data-live="local-short">—</dd>
+      </dl>
+      <div class="sf-note">零构建 · 纯静态 · 无 CDN<br>数据以 <code>window.*</code> 注入</div>
     </div>
   </aside>
-  <main id="view">
+
+  <main id="view" tabindex="-1">
     <div class="loading">正在装配数据层…</div>
     <noscript>
-      <div class="err">本站的数据层由 <code>window.*</code> 脚本装配，需要启用 JavaScript。也可直接访问
+      <div class="err"><b>需要启用 JavaScript</b><br>
+        本站的数据层由 <code>window.*</code> 脚本装配。也可直接访问
         <a href="round2/index.html">第二轮控制台</a> 或 <a href="roadmap/index.html">路线图</a>。</div>
     </noscript>
   </main>
 </div>
 
 <footer class="foot">
-  C++master · 10 个仓库整合为一份静态站点 ·
-  <span class="mono">round2 / roadmap / data(noi,kb,daily,codequest,first-round)</span> ·
-  可读正文全部进站，真题 PDF 与资料实体只做可检索索引
+  <div class="foot-in">
+    <div>
+      <div class="fbrand">C++master</div>
+      <p>10 个纯静态仓库合成一条全链路：内容生产 → 知识库 / 题库 → 站点呈现 → 在线评测 → 发布验证 → 归档治理。可读正文全部进站，二进制与版权素材只做可检索索引。</p>
+      <div class="fmeta" data-live="footer-meta">构建信息读取中…</div>
+    </div>
+    <div>
+      <h5>成品入口</h5>
+      <ul>
+        <li><a href="#/problems">题库 · 题面 / 样例 / 测试点</a></li>
+        <li><a href="#/syllabus">考点图谱 · 大纲映射</a></li>
+        <li><a href="#/cards">知识卡 · 按考点 id</a></li>
+        <li><a href="#/daily">每日讲义 · 讲义 + 实现</a></li>
+        <li><a href="round2/index.html">第二轮控制台 ↗</a></li>
+        <li><a href="roadmap/index.html">路线图主站 ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>事实源与边界</h5>
+      <ul>
+        <li><a href="#/dedup">去重清单 D1–D12</a></li>
+        <li><a href="#/sites">站点矩阵 · 资产台账</a></li>
+        <li><a href="#/papers">真题索引（CCF 版权，只索引）</a></li>
+        <li><a href="#/files">资料库清单（只增不改）</a></li>
+        <li><a href="https://github.com/Peter1384345/cpp-master" target="_blank" rel="noopener">仓库源码 ↗</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>
 
+<script src="assets/status.js"></script>
 <script src="assets/hub.js"></script>
 </body>
 </html>
