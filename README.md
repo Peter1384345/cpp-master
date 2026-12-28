@@ -27,7 +27,7 @@
 | 题库 | 75 题 × 5 测试点（共 375 点）：题面 / 样例 / 测试点 / 参考实现就地渲染 | `round2/js/data/problems-A..J.js` |
 | 知识卡 | 90 张：定义 / 要点 / 复杂度 / 常见坑 / 模板 + 题目与讲义反查 | `round2/js/data/cards-A..C.js` |
 | 模板库 | 66 个模板（大纲等级 / 复杂度 / 易错点） | `data/noi/templates.js` |
-| 知识库 | 73 篇（66 篇含正文，7 篇「文集」源仓库只有标题）正文块渲染 | `data/kb/*.js` |
+| 知识库 | 73 篇 / 304,493 字符（66 篇含正文；「文集」8 章为第三方博客，站内只做出处索引：作者 / 日期 / 原文链接） | `data/kb/*.js` |
 | 56 周计划 | 6 阶段 × 56 周 | `data/noi/weeks.js` |
 | 每日讲义 | 19 期正文（Markdown 转静态页）+ 配套 `.cpp` 内嵌 + 考点反查 | `data/daily/index.js`、`data/daily/lessons.js` |
 
@@ -60,7 +60,7 @@ C++master/
 ├── roadmap/                路线图主站（index.html / js / css / data / codequest / server.mjs）
 └── data/
     ├── noi/                syllabus.js(198) weeks.js(56) templates.js(66) files-manifest.js(1133)
-    ├── kb/                 知识库 13 个数据文件（73 篇，66 篇含正文）
+    ├── kb/                 知识库 13 个数据文件（73 篇 / 304,493 字符，66 篇含正文；文集 8 章只做出处索引）
     ├── codequest/days.js   28 天课程正文（正文 + 要点 + 随堂题 + 实战任务）
     ├── first-round/        第一轮 13 页 pages.js + 30 题 quiz.js + 真题索引 papers.js
     └── daily/              index.js（19 期索引）+ lessons.js（19 期正文与 .cpp）
