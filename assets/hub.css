@@ -533,7 +533,7 @@ footer.foot {
 
 /* 次级台账：细分隔线，承接指标带以下的长期数字 */
 .ledger {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
   gap: 1px; background: var(--line);
   border: 1px solid var(--line); border-radius: var(--r-lg);
   overflow: hidden; margin: calc(var(--s6) * -1 + 2px) 0 var(--s7);
@@ -1235,6 +1235,30 @@ details.tpl:hover .t-no { color: var(--accent); }
 .dd .ac .lbl { color: var(--ok); }
 .dd .ac span:last-child { color: var(--ink-2); }
 
+/* 晋级链路：编号 + 名称 + 三元元信息 + 说明 */
+.ld {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: var(--s4);
+  padding: var(--s4) 2px; border-bottom: 1px solid var(--line);
+}
+.ld:last-child { border-bottom: 0; }
+.ld .ld-no {
+  font-family: var(--mono); font-size: var(--fs-md); color: var(--accent);
+  line-height: 1.4; letter-spacing: .02em;
+}
+.ld .ld-main h3 { font-size: var(--fs-lg); margin-bottom: 3px; }
+.ld .ld-main p { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.72; margin-top: 6px; }
+.ld .ld-main .note { margin-top: 6px; }
+
+/* 表格里的次级说明行 */
+.t-sub { font-size: 11px; color: var(--ink-4); margin-top: 2px; line-height: 1.45; }
+
+/* 正文里的旁注：左侧一道品牌色细线，不抢正文 */
+.note {
+  font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.72;
+  margin-top: 9px; padding-left: 10px; border-left: 2px solid var(--accent-line);
+}
+.note b { color: var(--accent); font-weight: 600; }
+
 /* 表格内的「当前」行 */
 .tbl tr.now td { background: var(--accent-soft); }
 .tbl tr.now td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
@@ -1440,6 +1464,8 @@ details.tpl:hover .t-no { color: var(--accent); }
   .essay-row .e-a { grid-column: 2; }
   .essay-row .e-l { grid-column: 2; text-align: left; }
   .tl-row { grid-template-columns: 1fr; gap: 2px; }
+  .ld { grid-template-columns: 1fr; gap: 6px; }
+  .ld .ld-no { font-size: var(--fs-sm); }
   .dd .ev, .dd .ac { grid-template-columns: 1fr; gap: 2px; }
   .dd .lbl { padding-top: 0; }
   .tl-row .tl-d { padding-top: 0; }

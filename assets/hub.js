@@ -37,8 +37,8 @@
       href: '#/first', live: 'https://peter1384345.github.io/csp-s-preparation/docs/'
     },
     {
-      name: 'NOI 2027 一年计划工作台', repo: 'noi-2027-plan', kind: '数据层与资料清单已整合（工作台外链）',
-      role: '56 周计划、73 篇知识库、1133 件资料库在线预览',
+      name: 'NOI 2027 一年计划工作台', repo: 'noi-2027-plan', kind: '数据层 / 书库 / 赛事已整合（工作台外链）',
+      role: '56 周计划、73 篇知识库、41 本精选书 + 543 条书目索引、8 段晋级链路与 11 个赛历节点、1133 件资料库在线预览',
       href: 'https://peter1384345.github.io/noi-2027-plan/'
     },
     {
@@ -200,7 +200,10 @@
       'data/first-round/papers.js'
     ],
     lessons: ['data/daily/index.js', 'data/daily/lessons.js'],
-    files: ['data/noi/files-manifest.js']
+    files: ['data/noi/files-manifest.js'],
+    books: ['data/noi/books.js', 'data/noi/book-index.js'],
+    bookmeta: ['data/noi/books.js'],
+    contests: ['data/noi/books.js', 'data/noi/contests.js']
   };
 
   function ensure(group) {
@@ -245,6 +248,15 @@
   function papers() { return window.PAPER_INDEX || { files: [], meta: {} }; }
   function dailyLessons() { return window.DAILY_LESSONS || { lessons: [], meta: {} }; }
   function fileManifest() { return window.FILE_MANIFEST || { files: [], count: 0, bytes: 0, byKind: {} }; }
+  function books() { return window.BOOKS || { official: [], classic: [], online: [], local: [] }; }
+  function bookIndex() { return window.BOOK_INDEX || { items: [], chapters: [], version: '', updated: '', total: 0 }; }
+  function ladder() { return window.LADDER || []; }
+  function contestCalendar() { return window.CONTEST_CALENDAR || []; }
+  function contestRules() { return window.RULES || []; }
+  function bookTotal() {
+    var B = books();
+    return ['official', 'classic', 'online', 'local'].reduce(function (s, k) { return s + (B[k] || []).length; }, 0);
+  }
 
   function roadmapTopics() {
     return stages().reduce(function (a, s) { return a + (s.topics || []).length; }, 0);
@@ -289,7 +301,12 @@
       frQuiz: frQuiz().questions.length,
       papers: papers().files.length,
       files: fileManifest().count || 0,
-      lessonBodies: dailyLessons().lessons.length
+      lessonBodies: dailyLessons().lessons.length,
+      books: bookTotal(),
+      bookIndex: bookIndex().items.length,
+      ladder: ladder().length,
+      contestDays: contestCalendar().length,
+      contestRules: contestRules().length
     };
   }
 
@@ -318,11 +335,13 @@
     { v: 'dedup', ic: '⊘', t: '去重清单' },
     { grp: '路线与课程' },
     { v: 'roadmap', ic: '⇢', t: 'OI 路线图', n: 'topics' },
+    { v: 'contests', ic: '⌁', t: '赛事体系', n: 'ladder' },
     { v: 'codequest', ic: '▷', t: 'CodeQuest 28 天', n: 'courseDays' },
     { grp: '知识底座' },
     { v: 'syllabus', ic: '◎', t: '考点图谱', n: 'points' },
     { v: 'cards', ic: '❐', t: '知识卡', n: 'cards' },
     { v: 'templates', ic: '⌗', t: '模板库', n: 'templates' },
+    { v: 'books', ic: '❏', t: '书库', n: 'books' },
     { v: 'kb', ic: '❑', t: '知识库', n: 'kb' },
     { v: 'plan', ic: '▤', t: '56 周计划', n: 'weeks' },
     { grp: '第一轮' },
@@ -422,6 +441,10 @@
       '<div><span class="l-k">第一轮正文</span><b>' + F + '<small>页</small></b><span class="l-src">' + frQuiz().questions.length + ' 道真题</span></div>' +
       '<div><span class="l-k">真题索引</span><b>' + PA + '<small>份</small></b><span class="l-src">' + (papers().meta.bytes / 1048576).toFixed(1) + ' MB</span></div>' +
       '<div><span class="l-k">资料实体</span><b>' + nf(FM.count) + '<small>件</small></b><span class="l-src">' + (FM.bytes / 1048576).toFixed(0) + ' MB</span></div>' +
+      '<div><span class="l-k">精选书库</span><b>' + bookTotal() + '<small>本</small></b><span class="l-src">官方 ' +
+      (books().official || []).length + ' / 经典 ' + (books().classic || []).length + '</span></div>' +
+      '<div><span class="l-k">赛事体系</span><b>' + ladder().length + '<small>段</small></b><span class="l-src">' +
+      contestCalendar().length + ' 赛历 · ' + contestRules().length + ' 规则</span></div>' +
       '</div>';
 
     /* ---------- 01 链路 ---------- */
@@ -452,13 +475,15 @@
 
     /* ---------- 02 入口 ---------- */
     h += '<div class="sec"><div class="sec-hd"><span class="sec-idx">02</span>' +
-      '<h2 class="sec-title">六个成品入口</h2>' +
-      '<p class="sec-sub">从刷题、路线、课程到第一轮复习，每条路径都能直接落到可读正文。</p>' +
+      '<h2 class="sec-title">八个成品入口</h2>' +
+      '<p class="sec-sub">从刷题、路线、课程、书库到赛事与第一轮复习，每条路径都能直接落到可读正文。</p>' +
       '</div><div class="grid c2">';
     [
       { t: '第二轮备考控制台', d: '刷题 → 评测 → 知识点卡片 → 算法逐步可视化对比，一条闭环。', m: 'round2/ · ' + P.length + ' 题 · 双通道判题', href: 'round2/index.html' },
       { t: 'OI 路线图', d: 'S0 语言基础 → S1 CSP-J → S2 CSP-S → S3 NOIP，四阶段 ' + R + ' 个专题就地展开。', m: 'stages.js · ' + stages().length + ' 阶段', href: '#/roadmap' },
       { t: 'CodeQuest ' + Q + ' 天', d: '每天正文 + 要点 + 2 道随堂题（答案解析）+ 实战任务，视频走外链。', m: 'course-data-ext.js · ' + Q + ' 天', href: '#/codequest' },
+      { t: '赛事体系', d: 'CSP 第一轮 → IOI 共 ' + ladder().length + ' 段晋级链路，配 ' + contestCalendar().length + ' 个赛历节点与 ' + contestRules().length + ' 条规则答疑。', m: 'contests.js · LADDER / CALENDAR / RULES', href: '#/contests' },
+      { t: '书库（' + bookTotal() + ' 本精选）', d: '官方 / 经典 / 在线 / 本地四类精选，附作者、出版、年份、用途与备注；全书目索引可检索、可按章与等级过滤。', m: 'books.js · book_index', href: '#/books' },
       { t: '第一轮复习（' + F + ' 页）', d: '路线、频次、重点清单、阅读程序、完善程序、冲刺计划、考场守则 + ' + frQuiz().questions.length + ' 道真题单选。', m: 'csp-s-preparation/docs', href: '#/first' },
       { t: '题库与知识卡', d: P.length + ' 题题面 / 样例 / 测试点 / 参考实现，' + C + ' 张知识卡按考点 id 双向跳转。', m: 'round2/js/data', href: '#/problems' },
       { t: '真题与资料索引', d: PA + ' 份真题 PDF、' + nf(FM.count) + ' 件资料实体：可检索，文件不复制（版权与体积原因已注明）。', m: 'papers · files 清单', href: '#/papers' }
@@ -1920,6 +1945,242 @@
     return h;
   }
 
+  /* ---------------------------- 5.16 书库 ---------------------------- */
+  var BOOK_GROUPS = [
+    { k: 'official', t: '官方与纲领', d: 'CCF / 学会发布的文件与出版物，口径优先级最高。' },
+    { k: 'classic', t: '经典教材', d: '体系完整、可当主线教材反复读的书。' },
+    { k: 'online', t: '在线平台与题库', d: '日常刷题、自测与评测的主战场。' },
+    { k: 'local', t: '本地资料资产', d: '团队自整理 / 自存的资料，离线可查。' }
+  ];
+
+  function bookName(b, k) {
+    return k === 'online' ? (b.n || '') : k === 'local' ? (b.f || '') : (b.t || '');
+  }
+
+  function bookBadges(b, k) {
+    var out = [];
+    if (b.tag) out.push('<span class="badge d2">' + esc(b.tag) + '</span>');
+    if (b.y) out.push('<span class="badge">' + esc(b.y) + '</span>');
+    if (b.level) out.push('<span class="badge d3">' + esc(b.level) + '</span>');
+    if (b.free) out.push('<span class="badge ok">免费</span>');
+    if (k === 'local' && b.s) out.push('<span class="badge">' + esc(b.s) + '</span>');
+    return out.join('');
+  }
+
+  function bookFacts(b, k) {
+    var rows = [];
+    function add(k2, v) { if (v) rows.push('<div><dt>' + esc(k2) + '</dt><dd>' + esc(v) + '</dd></div>'); }
+    add('作者', b.a || b.auth || '');
+    add('出版', b.pub || '');
+    add('年份', b.y || b.year || '');
+    add('标签', b.tag || '');
+    add('等级', b.level || (b.lv || []).join(' / '));
+    if (k === 'local') { add('存放位置', b.p); }
+    add('性质', b.free ? '免费公开' : (k === 'official' ? '官方发布' : ''));
+    return '<div class="kv wide">' + rows.join('') + '</div>';
+  }
+
+  function viewBooks() {
+    if (state.arg) return viewBook(state.arg);
+    var B = books(), I = bookIndex();
+    if (!bookTotal()) return skelList(6);
+
+    var total = bookTotal();
+    var cnt = {};
+    BOOK_GROUPS.forEach(function (g) { cnt[g.k] = (B[g.k] || []).length; });
+
+    var h = pageHead('BOOKS · ' + total + ' 本 / ' + nf(I.total || I.items.length) + ' 条',
+      '书库：' + total + ' 本精选 + ' + nf(I.total || I.items.length) + ' 条全书目索引',
+      '精选书单按「官方 / 经典 / 在线 / 本地」四类给出作者、出版、年份、用途与备注；全书目索引是 noi-2027-plan 的 ' +
+      '<code>book_index</code> ' + esc(I.version || '') + '（' + esc(I.updated || '') + '），共 ' + nf(I.total || I.items.length) +
+      ' 条、' + (I.chapters || []).length + ' 章，可检索、可按章与等级过滤。',
+      '<a class="btn" href="#/contests">看赛事体系</a>' +
+      '<a class="btn" href="https://github.com/Peter1384345/noi-2027-plan/tree/main/assets/js/data" target="_blank" rel="noopener">源数据 ↗</a>');
+
+    h += statline([
+      { k: '精选', v: total, u: '本' },
+      { k: '官方 / 经典', v: cnt.official + ' / ' + cnt.classic, s: '纲领与教材' },
+      { k: '在线 / 本地', v: cnt.online + ' / ' + cnt.local, s: '平台与自存资料' },
+      { k: '全书目', v: nf(I.total || I.items.length), u: '条', s: esc(I.version || '') + ' · ' + esc(I.updated || '') },
+      { k: '分章', v: (I.chapters || []).length, u: '章', s: '合计 ' + nf((I.chapters || []).reduce(function (s, c) { return s + c.count; }, 0)) + ' 条' }
+    ]);
+
+    /* 精选书单：四组，组内按源顺序 */
+    BOOK_GROUPS.forEach(function (g) {
+      var arr = B[g.k] || [];
+      if (!arr.length) return;
+      h += '<div class="grp-hd"><b>' + esc(g.t) + '</b><span class="g-s">' + esc(g.d) + '</span>' +
+        '<span class="g-n">' + arr.length + ' 本</span></div>' +
+        '<div class="rows" style="gap:6px">';
+      arr.forEach(function (b) {
+        var name = bookName(b, g.k);
+        h += '<details class="tpl"><summary><b>' + esc(name) + '</b>' +
+          '<span class="t-badges">' + bookBadges(b, g.k) + '</span></summary>' +
+          '<div class="body">' + bookFacts(b, g.k) +
+          (b.use ? '<p class="note"><b>用途</b> · ' + esc(b.use) + '</p>' : '') +
+          (b.note ? '<p>' + esc(b.note) + '</p>' : '') +
+          (b.tip ? '<p class="note"><b>提醒</b> · ' + esc(b.tip) + '</p>' : '') +
+          (b.c ? '<p class="muted">内容：' + esc(b.c) + '</p>' : '') +
+          ((b.url || b.u) ? '<div class="meta"><a href="' + esc(b.url || b.u) + '" target="_blank" rel="noopener">打开 ↗</a></div>' : '') +
+          '</div></details>';
+      });
+      h += '</div>';
+    });
+
+    /* 全书目索引 */
+    var chapters = I.chapters || [];
+    var levels = I.levels || [];
+    var q = state.q.trim().toLowerCase();
+    var list = (I.items || []).filter(function (it) {
+      if (state.bookCh && String(it.ch) !== String(state.bookCh)) return false;
+      if (state.bookLv && (it.lv || []).indexOf(state.bookLv) < 0) return false;
+      if (!q) return true;
+      return (it.t + ' ' + (it.sub || '') + ' ' + (it.auth || '') + ' ' + (it.pub || '') + ' ' +
+        (it.kind || '') + ' ' + (it.note || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    var shown = list.slice(0, state.indexN);
+    var chName = {};
+    chapters.forEach(function (c) { chName[c.no] = c.name; });
+
+    h += '<div class="sec-hd" style="margin-top:var(--s7)"><span class="sec-idx">02</span>' +
+      '<h2 class="sec-title">全书目索引 · ' + nf(I.total || (I.items || []).length) + ' 条</h2>' +
+      '<p class="sec-sub">' + esc(I.version || '') + '（' + esc(I.updated || '') + '）· 每章条目数与源数据一致；点击名称进入单条阅读器。</p></div>';
+
+    h += filters([
+      {
+        label: '章节', chips: chip('全部 ' + nf((I.items || []).length), !state.bookCh, 'data-bch=""') +
+          chapters.map(function (c) {
+            return chip('第 ' + c.no + ' 章 ' + c.name + ' ' + c.count, String(state.bookCh) === String(c.no),
+              'data-bch="' + c.no + '"');
+          }).join('')
+      },
+      {
+        label: '等级', chips: chip('全部', !state.bookLv, 'data-blv=""') +
+          levels.map(function (lv) { return chip(lv, state.bookLv === lv, 'data-blv="' + esc(lv) + '"'); }).join('')
+      }
+    ], nf(list.length) + ' 条 · 显示 ' + nf(shown.length));
+
+    if (!list.length) {
+      return h + emptyBox('没有匹配的条目',
+        '关键词「' + esc(state.q) + '」在名称、作者、出版与说明里没有命中，或当前章节 / 等级过滤排除了全部结果。',
+        '<button class="btn" data-reset>清空筛选</button>');
+    }
+
+    h += '<div class="panel" style="padding:6px 8px"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>#</th><th>名称</th><th>类型</th><th>年份</th><th>等级</th><th>章节</th></tr></thead><tbody>';
+    shown.forEach(function (it) {
+      h += '<tr><td class="id">' + String(it.no).padStart(3, '0') + '</td>' +
+        '<td class="t"><a href="#/books/' + it.no + '">' + esc(it.t) + '</a>' +
+        (it.sub ? '<div class="t-sub">' + esc(it.sub) + '</div>' : '') +
+        (it.auth || it.pub ? '<div class="t-sub">' + esc([it.auth, it.pub].filter(Boolean).join(' · ')) + '</div>' : '') +
+        '</td>' +
+        '<td>' + (it.kind ? '<span class="badge">' + esc(it.kind) + '</span>' : '—') + '</td>' +
+        '<td class="id">' + esc(it.year || '—') + '</td>' +
+        '<td>' + (it.lv || []).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</td>' +
+        '<td class="dim">' + esc(chName[it.ch] || '第 ' + it.ch + ' 章') + '</td></tr>';
+    });
+    h += '</tbody></table></div></div>';
+
+    if (shown.length < list.length) {
+      h += '<div class="pager"><button class="btn" data-bkmore>再加载 ' + Math.min(80, list.length - shown.length) +
+        ' 条</button><span class="pg-n">' + nf(shown.length) + ' / ' + nf(list.length) + '</span></div>';
+    } else {
+      h += '<div class="pager"><span class="pg-n">已显示全部 ' + nf(shown.length) + ' 条</span></div>';
+    }
+    return h;
+  }
+
+  function viewBook(no) {
+    var I = bookIndex();
+    var items = I.items || [];
+    var idx = -1;
+    items.forEach(function (it, i) { if (String(it.no) === String(no)) idx = i; });
+    if (idx < 0) {
+      return '<div class="err"><b>找不到书目条目：' + esc(no) + '</b><a class="btn" href="#/books">返回书库</a></div>';
+    }
+    var it = items[idx], prev = items[idx - 1], next = items[idx + 1];
+    var ch = (I.chapters || []).filter(function (c) { return String(c.no) === String(it.ch); })[0];
+
+    var h = '<div class="toolbar"><a class="btn" href="#/books">← 书库</a>' +
+      (prev ? '<a class="btn" href="#/books/' + prev.no + '">← ' + String(prev.no).padStart(3, '0') + '</a>' : '') +
+      (next ? '<a class="btn" href="#/books/' + next.no + '">' + String(next.no).padStart(3, '0') + ' →</a>' : '') +
+      (it.url ? '<a class="btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">打开来源 ↗</a>' : '') +
+      '<span class="count">' + (idx + 1) + ' / ' + items.length + ' · ' + esc(I.version || '') + '</span></div>';
+
+    h += '<article class="panel"><div class="reader">' +
+      readerHead('BOOK · NO.' + String(it.no).padStart(3, '0') + (ch ? ' · 第 ' + ch.no + ' 章 ' + ch.name : ''),
+        it.t, it.sub || '',
+        (it.kind ? '<span class="badge solid">' + esc(it.kind) + '</span>' : '') +
+        (it.year ? '<span>' + esc(it.year) + '</span>' : '') +
+        (it.lv || []).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') +
+        (it.fx || []).map(function (x) { return '<span class="tag g">' + esc(x) + '</span>'; }).join('')) +
+      '<div class="kv">' +
+      '<div><dt>作者 / 机构</dt><dd>' + esc(it.auth || '—') + '</dd></div>' +
+      '<div><dt>出版</dt><dd>' + esc(it.pub || '—') + '</dd></div>' +
+      '<div><dt>年份</dt><dd>' + esc(it.year || '—') + '</dd></div>' +
+      '<div><dt>适用等级</dt><dd>' + esc((it.lv || []).join(' / ') || '—') + '</dd></div>' +
+      '<div><dt>用途</dt><dd>' + esc((it.use || []).join(' / ') || '—') + '</dd></div>' +
+      '<div><dt>章节</dt><dd>' + esc(ch ? '第 ' + ch.no + ' 章 ' + ch.name : '—') + '</dd></div>' +
+      '</div>' +
+      (it.how ? '<h4>获取方式</h4><p>' + esc(it.how) + '</p>' : '') +
+      (it.note ? '<h4>说明</h4><p>' + esc(it.note) + '</p>' : '') +
+      (it.url ? '<p class="muted" style="margin-top:14px">来源：<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+        esc(it.url) + '</a></p>' : '') +
+      '</div></article>';
+    return h;
+  }
+
+  /* ---------------------------- 5.17 赛事体系 ---------------------------- */
+  function viewContests() {
+    var L = ladder(), C = contestCalendar(), R = contestRules();
+    if (!L.length && !C.length) return skelList(6);
+
+    var start = C[0] ? C[0].d : '';
+
+    var h = pageHead('CONTESTS · ' + L.length + ' 段',
+      '赛事体系：' + L.length + ' 段晋级链路 / ' + C.length + ' 个赛历节点 / ' + R.length + ' 条规则',
+      '晋级链路回答「要过哪几关」，赛历回答「什么时候」，规则回答「一年到底够不够」。数据来自 ' +
+      '<a href="data/noi/contests.js" target="_blank" rel="noopener">data/noi/contests.js</a>（noi-2027-plan 原文件转存），只读取值、不改内容。',
+      '<a class="btn" href="#/plan">对照 56 周计划</a>' +
+      '<a class="btn" href="#/books">书库</a>');
+
+    h += statline([
+      { k: '晋级段', v: L.length, u: '段', s: '第一轮 → IOI' },
+      { k: '赛历节点', v: C.length, u: '个', s: '含已错过与观察赛' },
+      { k: '规则问答', v: R.length, u: '条', s: '含「一年够不够」' },
+      { k: '计划起点', v: esc(start || '—'), s: '首节点基准' }
+    ]);
+
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>晋级链路' +
+      '<span class="more muted">' + L.length + ' 段 · 难度按 NOI 大纲 1–10 级</span></div>';
+    L.forEach(function (l, i) {
+      h += '<div class="ld"><span class="ld-no">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<div class="ld-main"><h3>' + esc(l.s) + '</h3>' +
+        '<div class="c-stats"><span>时间 <b>' + esc(l.t) + '</b></span>' +
+        '<span>形式 <b>' + esc(l.f) + '</b></span>' +
+        '<span>难度 <b>' + esc(l.d) + '</b></span></div>' +
+        '<p>' + esc(l.g) + '</p>' +
+        '<p class="note"><b>关键</b> · ' + esc(l.k) + '</p></div></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>计划赛历' +
+      '<span class="more muted">' + C.length + ' 个节点 · 按日期排序</span></div><div class="tl">' +
+      C.map(function (c) {
+        return '<div class="tl-row"><div class="tl-d">' + esc(c.d) + '</div>' +
+          '<div><div class="tl-t">' + esc(c.t) + (c.now ? ' <span class="badge d3">当前</span>' : '') +
+          '</div><div class="tl-s">' + esc(c.k) + '</div></div></div>';
+      }).join('') + '</div></div>';
+
+    h += '<div class="panel"><div class="panel-hd"><span class="dot"></span>规则与常见问题' +
+      '<span class="more muted">' + R.length + ' 条</span></div><div class="rows" style="gap:6px">' +
+      R.map(function (r) {
+        return '<details class="tpl"><summary><b>' + esc(r.q) + '</b></summary>' +
+          '<div class="body"><p>' + esc(r.a) + '</p></div></details>';
+      }).join('') + '</div></div>';
+    return h;
+  }
+
   function stripTags(html) {
     return String(html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')
       .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -1937,15 +2198,18 @@
 
   var state = {
     view: 'overview', arg: null, q: '', tier: '', sylMode: 'points', sylCat: '', tplCat: '',
-    kbCat: '', kbId: null, stage: '', cardCat: '', kind: '', pkind: '', filesN: 120
+    kbCat: '', kbId: null, stage: '', cardCat: '', kind: '', pkind: '', filesN: 120,
+    bookCh: '', bookLv: '', indexN: 80
   };
 
   var NEEDS = {
-    overview: ['meta', 'problems', 'kb', 'roadmap', 'codequest', 'first', 'files'],
+    overview: ['meta', 'problems', 'kb', 'roadmap', 'codequest', 'first', 'files', 'bookmeta', 'contests'],
     sites: ['first', 'files'],
     dedup: ['first', 'files'],
     roadmap: ['roadmap'],
     codequest: ['codequest'],
+    contests: ['contests'],
+    books: ['books'],
     problems: ['meta', 'problems'],
     problem: ['meta', 'problems'],
     syllabus: ['meta', 'problems'],
@@ -2004,6 +2268,8 @@
     dedup: viewDedup,
     roadmap: viewRoadmap,
     codequest: viewCodequest,
+    contests: viewContests,
+    books: viewBooks,
     problems: viewProblems,
     problem: function () { return viewProblem(state.arg); },
     syllabus: viewSyllabus,
@@ -2023,7 +2289,7 @@
   /* ======================= 7. 交互 ======================== */
 
   var SEARCHABLE = ['problems', 'syllabus', 'templates', 'kb', 'cards', 'roadmap',
-    'codequest', 'first', 'papers', 'files', 'daily'];
+    'codequest', 'first', 'papers', 'files', 'daily', 'books'];
 
   function bind() {
     window.addEventListener('hashchange', render);
@@ -2044,7 +2310,7 @@
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest
-        ? e.target.closest('[data-tier],[data-cat],[data-tcat],[data-kcat],[data-mode],[data-stage],[data-ccat],[data-kind],[data-pkind],[data-more],[data-reset],[data-reload]')
+        ? e.target.closest('[data-tier],[data-cat],[data-tcat],[data-kcat],[data-mode],[data-stage],[data-ccat],[data-kind],[data-pkind],[data-more],[data-reset],[data-reload],[data-bch],[data-blv],[data-bkmore]')
         : null;
       if (!t) return;
       if (t.hasAttribute('data-reload')) { location.reload(); return; }
@@ -2058,11 +2324,14 @@
       else if (t.hasAttribute('data-kind')) { state.kind = t.getAttribute('data-kind'); render(); }
       else if (t.hasAttribute('data-pkind')) { state.pkind = t.getAttribute('data-pkind'); render(); }
       else if (t.hasAttribute('data-more')) { state.filesN += 160; render(); }
+      else if (t.hasAttribute('data-bkmore')) { state.indexN += 80; render(); }
+      else if (t.hasAttribute('data-bch')) { state.bookCh = t.getAttribute('data-bch'); state.indexN = 80; render(); }
+      else if (t.hasAttribute('data-blv')) { state.bookLv = t.getAttribute('data-blv'); state.indexN = 80; render(); }
       else if (t.hasAttribute('data-reset')) {
         state.q = ''; q.value = '';
         state.tier = state.sylCat = state.tplCat = state.kbCat = '';
         state.stage = state.cardCat = state.kind = state.pkind = '';
-        state.filesN = 120;
+        state.filesN = 120; state.bookCh = state.bookLv = ''; state.indexN = 80;
         render();
       }
     });

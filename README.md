@@ -27,6 +27,8 @@
 | 题库 | 75 题 × 5 测试点（共 375 点）：题面 / 样例 / 测试点 / 参考实现就地渲染 | `round2/js/data/problems-A..J.js` |
 | 知识卡 | 90 张：定义 / 要点 / 复杂度 / 常见坑 / 模板 + 题目与讲义反查 | `round2/js/data/cards-A..C.js` |
 | 模板库 | 66 个模板（大纲等级 / 复杂度 / 易错点） | `data/noi/templates.js` |
+| 书库 | 41 本精选（官方 6 / 经典 13 / 在线 12 / 本地 10）+ 543 条全书目索引（v3.33 / 8 章），可按关键词、章节与等级过滤 | `data/noi/books.js`、`data/noi/book-index.js` |
+| 赛事体系 | 8 段晋级链路 + 11 个赛历节点 + 6 条规则问答 | `data/noi/contests.js` |
 | 知识库 | 73 篇 / 304,493 字符（66 篇含正文；「文集」8 章为第三方博客，站内只做出处索引：作者 / 日期 / 原文链接） | `data/kb/*.js` |
 | 56 周计划 | 6 阶段 × 56 周 | `data/noi/weeks.js` |
 | 每日讲义 | 19 期正文（Markdown 转静态页）+ 配套 `.cpp` 内嵌 + 考点反查 | `data/daily/index.js`、`data/daily/lessons.js` |
@@ -48,7 +50,7 @@
 C++master/
 ├── index.html              整合入口（本仓库唯一新增的页面）
 ├── assets/hub.css          整合站样式（系统字体，无 CDN）
-├── assets/hub.js           数据装配 + 15 个视图 + hash 路由
+├── assets/hub.js           数据装配 + 17 个视图 + hash 路由
 ├── server.mjs              零依赖本地静态服务器（默认 8123）
 ├── .nojekyll               关闭 GitHub Pages 的 Jekyll 处理
 ├── docs/
@@ -60,6 +62,7 @@ C++master/
 ├── roadmap/                路线图主站（index.html / js / css / data / codequest / server.mjs）
 └── data/
     ├── noi/                syllabus.js(198) weeks.js(56) templates.js(66) files-manifest.js(1133)
+    │                       books.js(41) book-index.js(543/8 章) contests.js(LADDER 8 / CALENDAR 11 / RULES 6)
     ├── kb/                 知识库 13 个数据文件（73 篇 / 304,493 字符，66 篇含正文；文集 8 章只做出处索引）
     ├── codequest/days.js   28 天课程正文（正文 + 要点 + 随堂题 + 实战任务）
     ├── first-round/        第一轮 13 页 pages.js + 30 题 quiz.js + 真题索引 papers.js
@@ -70,8 +73,8 @@ C++master/
 
 ```
 #/overview  #/sites  #/dedup
-#/roadmap   #/codequest[/<1-28>]
-#/syllabus  #/cards[/<考点 id>]  #/templates  #/kb[/<文章 id>]  #/plan
+#/roadmap   #/contests  #/codequest[/<1-28>]
+#/syllabus  #/cards[/<考点 id>]  #/templates  #/books[/<1-543>]  #/kb[/<文章 id>]  #/plan
 #/first[/<index|route|...|sites>]  #/papers  #/files
 #/problems  #/problem/<p01..p75>  #/daily[/<1-19>]
 ```

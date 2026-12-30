@@ -155,6 +155,9 @@ load('data/first-round/quiz.js');
 load('data/first-round/papers.js');
 load('data/daily/lessons.js');
 load('data/noi/files-manifest.js');
+load('data/noi/books.js');
+load('data/noi/book-index.js');
+load('data/noi/contests.js');
 
 const STAGES = win.STAGES || [];
 const topics = STAGES.reduce((s, x) => s + (x.topics || []).length, 0);
@@ -221,6 +224,47 @@ ok(MANIFEST.files.every(f => Array.isArray(f) && f.length === 6 && typeof f[0] =
 ok(MANIFEST.files.reduce((s, f) => s + f[1], 0) === MANIFEST.bytes,
   '资料库清单字节数应与汇总一致');
 
+/* ---------------------------- 书库与赛事 ---------------------------- */
+const BOOKS = win.BOOKS || {};
+const BI = win.BOOK_INDEX || { items: [], chapters: [] };
+const LADDER = win.LADDER || [];
+const C_CAL = win.CONTEST_CALENDAR || [];
+const RULES = win.RULES || [];
+
+const bookGroups = ['official', 'classic', 'online', 'local'];
+const bookCount = bookGroups.reduce((s, k) => s + (BOOKS[k] || []).length, 0);
+ok(bookCount === 41, '精选书单应为 41 本，实际 ' + bookCount);
+ok((BOOKS.official || []).length === 6, 'official 应为 6 本，实际 ' + (BOOKS.official || []).length);
+ok((BOOKS.classic || []).length === 13, 'classic 应为 13 本，实际 ' + (BOOKS.classic || []).length);
+ok((BOOKS.online || []).length === 12, 'online 应为 12 本，实际 ' + (BOOKS.online || []).length);
+ok((BOOKS.local || []).length === 10, 'local 应为 10 本，实际 ' + (BOOKS.local || []).length);
+ok(['official', 'classic'].every(k => (BOOKS[k] || []).every(b => b.t && b.a && b.pub && b.use)),
+  '官方 / 经典书应含书名、作者、出版与用途');
+ok((BOOKS.online || []).every(b => b.n && b.u), '在线平台应含名称与地址');
+ok((BOOKS.local || []).every(b => b.f && b.use), '本地资料应含文件名与用途');
+
+ok(BI.total === 543, '书目索引应为 543 条，实际 ' + BI.total);
+ok((BI.items || []).length === 543, '书目索引 items 应为 543 条，实际 ' + (BI.items || []).length);
+ok((BI.chapters || []).length === 8, '书目索引应为 8 章，实际 ' + (BI.chapters || []).length);
+ok((BI.chapters || []).reduce((s, c) => s + c.count, 0) === BI.total,
+  '8 章条目数合计应等于总数 ' + BI.total + '，实际 ' + (BI.chapters || []).reduce((s, c) => s + c.count, 0));
+ok([107, 72, 62, 91, 104, 39, 50, 18].every((n, i) => (BI.chapters || [])[i] && BI.chapters[i].count === n),
+  '各章条目数应为 107/72/62/91/104/39/50/18');
+const chSeen = {};
+(BI.items || []).forEach(it => { chSeen[it.ch] = (chSeen[it.ch] || 0) + 1; });
+ok((BI.chapters || []).every(c => chSeen[c.no] === c.count), '每章实际条目数应与 chapter.count 一致');
+ok((BI.items || []).every((it, i) => it.no === i + 1 && it.t && it.ch), '书目条目应连续编号且含名称与章号');
+ok(!!BI.version && /^\d{4}-\d{2}-\d{2}$/.test(BI.updated || ''), '书目索引应带版本号与更新日期');
+
+ok(LADDER.length === 8, '晋级链路应为 8 段，实际 ' + LADDER.length);
+ok(LADDER.every(l => l.s && l.t && l.f && l.g && l.k), '每段链路应含名称/时间/形式/说明/关键');
+ok(C_CAL.length === 11, '赛事赛历应为 11 条，实际 ' + C_CAL.length);
+ok(C_CAL.every(c => /^\d{4}-\d{2}-\d{2}$/.test(c.d) && c.t && c.k), '赛历每条应含 ISO 日期/标题/说明');
+ok(C_CAL.map(c => c.d).join() === C_CAL.map(c => c.d).slice().sort().join(), '赛历应按日期升序');
+ok(RULES.length === 6, '规则问答应为 6 条，实际 ' + RULES.length);
+ok(RULES.every(r => r.q && r.a), '规则问答应含问题与回答');
+ok((win.CALENDAR || []).length === 12, 'roadmap 的 window.CALENDAR 不应被 contests.js 覆盖');
+
 /* ---------------------------- hub.js 引用的数据文件 ---------------------------- */
 const hubSrc = fs.readFileSync(path.join(ROOT, 'assets/hub.js'), 'utf8');
 const gFrom = hubSrc.indexOf('var GROUPS = {');
@@ -258,6 +302,9 @@ function walk(dir) {
     const rel = path.relative(ROOT, abs);
     if (rel === path.join('tools', 'verify-integration.js')) return;
     if (rel.startsWith('round2/README') || rel.startsWith('roadmap/README')) return;
+    // 书库数据里 local 分组的 p 字段记录的是资料在制作机上的存放位置（源仓库原值），
+    // 属于「被索引的内容」而不是本仓库的路径引用，单独豁免绝对路径扫描。
+    if (rel === path.join('data', 'noi', 'books.js')) return;
     const txt = fs.readFileSync(abs, 'utf8');
     ABS.forEach(re => { if (re.test(txt)) hits.push(rel); });
   });
@@ -282,4 +329,6 @@ console.log('\n整合校验通过：' +
   '原生化正文：' + STAGES.length + ' 阶段 ' + topics + ' 专题 / ' +
   CQ.days.length + ' 天课程 / ' + FR.pages.length + ' 页第一轮 + ' + FQ.questions.length + ' 题 / ' +
   LESSON_BODIES.lessons.length + ' 期讲义正文 / ' +
-  PAPERS.files.length + ' 个真题索引 / ' + MANIFEST.count + ' 件资料索引');
+  PAPERS.files.length + ' 个真题索引 / ' + MANIFEST.count + ' 件资料索引\n' +
+  '书库与赛事：' + bookCount + ' 本精选 / ' + BI.total + ' 条书目索引（' + (BI.chapters || []).length + ' 章）/ ' +
+  LADDER.length + ' 段晋级链路 / ' + C_CAL.length + ' 个赛历节点 / ' + RULES.length + ' 条规则');
