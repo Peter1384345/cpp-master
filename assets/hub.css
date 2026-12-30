@@ -1466,6 +1466,8 @@ details.tpl:hover .t-no { color: var(--accent); }
   .tl-row { grid-template-columns: 1fr; gap: 2px; }
   .ld { grid-template-columns: 1fr; gap: 6px; }
   .ld .ld-no { font-size: var(--fs-sm); }
+  .grp-hd { flex-wrap: wrap; row-gap: 2px; }
+  .grp-hd .g-s { flex: 1 1 100%; order: 3; }
   .dd .ev, .dd .ac { grid-template-columns: 1fr; gap: 2px; }
   .dd .lbl { padding-top: 0; }
   .tl-row .tl-d { padding-top: 0; }
